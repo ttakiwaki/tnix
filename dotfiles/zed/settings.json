@@ -8,40 +8,40 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
   "terminal": {
-    "font_family": "JetBrains Mono"
+    "font_family": "Fira Code",
   },
   "agent_servers": {
     "github-copilot-cli": {
       "default_config_options": {
         "model": "auto",
         "allow_all": "on",
-        "mode": "https://agentclientprotocol.com/protocol/session-modes#agent"
+        "mode": "https://agentclientprotocol.com/protocol/session-modes#agent",
       },
-      "type": "registry"
-    }
+      "type": "registry",
+    },
   },
   "git_panel": {
     "default_width": 360.0,
-    "button": true
+    "button": true,
   },
   "collaboration_panel": {
-    "button": true
+    "button": true,
   },
   "outline_panel": {
-    "button": false
+    "button": false,
   },
   "debugger": {
-    "button": false
+    "button": false,
   },
   "edit_predictions": {
-    "provider": "copilot"
+    "provider": "copilot",
   },
   "proxy": "",
   "vim_mode": false,
   "theme": {
     "mode": "system",
     "light": "Tokyo Night Storm",
-    "dark": "Monochrome Waterfall"
+    "dark": "Monochrome Waterfall",
   },
   "disable_ai": true,
   "agent": {
@@ -49,7 +49,7 @@
       "provider": "google",
       "model": "gemini-3.6-flash",
       "enable_thinking": true,
-      "effort": "medium"
+      "effort": "medium",
     },
     "dock": "right",
     "favorite_models": [],
@@ -63,7 +63,6 @@
   "minimap": {
     "show": "always",
   },
-  "buffer_font_fallbacks": ["Droid Sans Mono", "monospace"],
   "buffer_font_family": "JetBrains Mono",
   "base_keymap": "VSCode",
   "ui_font_size": 16,

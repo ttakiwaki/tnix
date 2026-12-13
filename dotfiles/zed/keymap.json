@@ -8,8 +8,19 @@
 [
   {
     "context": "Workspace",
+    "use_key_equivalents": true,
     "bindings": {
+      "cmd-/": "workspace::ToggleLeftDock",
+      "cmd-b": null,
       // "shift shift": "file_finder::Toggle"
+    },
+  },
+  {
+    "context": "Editor",
+    "use_key_equivalents": true,
+    "bindings": {
+      // Overrides default toggle-comments so cmd-/ toggles the sidebar while editing.
+      "cmd-/": "workspace::ToggleLeftDock"
     },
   },
   {
