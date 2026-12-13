@@ -22,6 +22,8 @@ function y() {
   rm -f -- "$tmp"
 }
 
+ZSH_CONFIG_DIR="${ZSH_CONFIG_DIR:-$HOME/tnix/dotfiles/zsh}"
+
 # OS-Specific Commands
 if [[ "$OSTYPE" == "darwin"* ]]; then
     [[ -f "$ZSH_CONFIG_DIR/darwin.zsh" ]] && source "$ZSH_CONFIG_DIR/darwin.zsh"
