@@ -20,7 +20,6 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "dolphin"
--- local menu        = "rofi -show drun"
 local menu = "~/.config/rofi/rofi-island.sh"
 
 -- Colors from kwall/pywal; falls back to your current colors if the file doesn't exist yet

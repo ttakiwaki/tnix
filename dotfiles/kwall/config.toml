@@ -2,3 +2,6 @@
 
 [integrations.darwin]
 enabled = ["rex", "jankyborders"]
+
+[integrations.linux]
+enabled = ["hyprland-lua"]

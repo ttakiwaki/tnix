@@ -25,11 +25,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797189975,
-        "narHash": "sha256-57A60jag02DX+goZ5cD//U1uHoJxzy8mBtwRWN1l9eE=",
+        "lastModified": 1797193763,
+        "narHash": "sha256-jLR6q59Ut8ouwz+FjBVAZdLbjxGJL1E6i3u28HO5URw=",
         "owner": "ttakiwaki",
         "repo": "kwall",
-        "rev": "a70ed19dc5c03f55d65704bfbd0f29b2604b997e",
+        "rev": "48c23661ca9297a9d00b17ef0b301bf387e9154d",
         "type": "github"
       },
       "original": {
