@@ -26,6 +26,7 @@ in
     "yazi".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/yazi";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/nvim";
     "zed".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/zed";
+    "zsh".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/zsh";
     "kwall".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/kwall";
   };
   home.file = {

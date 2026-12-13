@@ -23,10 +23,12 @@ in
     "btop".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/btop";
     "fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/fastfetch";
     "hypr".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/linux_specific/hypr";
-    "quickshell".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/linux_specific/quickshell";
+    "quickshell".source =
+      config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/linux_specific/quickshell";
     "yazi".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/yazi";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/nvim";
     "rofi".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/linux_specific/rofi";
+    "zsh".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/zsh";
     "kwall".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/kwall";
   };
   home.file = {
