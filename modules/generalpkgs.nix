@@ -19,7 +19,6 @@
     git-lfs
     imagemagick
     jq
-    mpv
     ripgrep
     tree
     zsh-autosuggestions

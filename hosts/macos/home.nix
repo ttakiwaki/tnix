@@ -18,7 +18,7 @@ in
 
   xdg.configFile = {
     # Configuration Directories
-    "kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/kitty";
+    "kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/mac_specific/kitty";
     "btop".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/btop";
     "fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/fastfetch";
     "sketchybar".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/mac_specific/sketchybar";

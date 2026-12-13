@@ -43,6 +43,14 @@
         extraSpecialArgs = { inherit inputs; };
         modules = [ ./hosts/macos/home.nix ];
       };
+      homeConfigurations."arch" = inputs.home-manager.lib.homeManagerConfiguration {
+        pkgs = import inputs.nixpkgs {
+          system = "x86_64-linux";
+          config.allowUnfree = true;
+        };
+        extraSpecialArgs = { inherit inputs; };
+        modules = [ ./hosts/arch/home.nix ];
+      };
       formatter = forEachSupportedSystem ({ pkgs, ... }: pkgs.nixfmt);
     };
 }

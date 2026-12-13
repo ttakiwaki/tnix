@@ -1,0 +1,126 @@
+/*
+ * island.rasi: rofi launcher styled like the Quickshell Dynamic Island bar.
+ * Colors come from pywal via ~/.cache/wal/colors-rofi-island.rasi
+ * (generated from the colors-rofi-island.rasi template).
+ *
+ * Usage: rofi -show drun -theme ~/.config/rofi/island.rasi
+ */
+
+@import "/home/taki/.cache/rofi-island-colors.rasi"
+
+configuration {
+    modi:                "drun,run,window";
+    show-icons:          true;
+    drun-display-format: "{name}";
+    display-drun:        "󰀻";
+    display-run:         "";
+    display-window:      "󱂬";
+    /* Ctrl+Tab / Ctrl+Shift+Tab cycle modes */
+    kb-mode-next:        "Control+Tab";
+    kb-mode-previous:    "Control+Shift+Tab";
+}
+
+* {
+    font: "JetBrainsMono Nerd Font 11";
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    location:         center;
+    anchor:           center;
+    y-offset:         0px;
+    width:            560px;
+    border:           1px;
+    border-color:     @border;
+    border-radius:    28px;
+    background-color: @bg;
+}
+
+mainbox {
+    padding:  14px;
+    spacing:  10px;
+    children: [ inputbar, listview ];
+}
+
+/* Capsule search bar */
+inputbar {
+    padding:          10px 18px;
+    spacing:          12px;
+    border-radius:    100px;
+    background-color: @bg-alt;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color:     @accent;
+    vertical-align: 0.5;
+}
+
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @fg-dim;
+    text-color:        @fg;
+    cursor-color:      @accent;
+    vertical-align:    0.5;
+}
+
+listview {
+    lines:        7;
+    columns:      1;
+    spacing:      4px;
+    scrollbar:    false;
+    fixed-height: false;
+    cycle:        true;
+}
+
+/* Pill rows */
+element {
+    padding:       8px 14px;
+    spacing:       14px;
+    border:        1px;
+    border-color:  transparent;
+    border-radius: 100px;
+    text-color:    @fg;
+}
+
+/* Set text color explicitly for every state. Rofi's built-in defaults
+ * otherwise leak through and leave unselected rows barely readable. */
+element normal.normal,
+element alternate.normal,
+element normal.urgent,
+element alternate.urgent,
+element normal.active,
+element alternate.active {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element selected.normal,
+element selected.urgent,
+element selected.active {
+    background-color: @accent-soft;
+    border-color:     @accent;
+    text-color:       @fg;
+}
+
+element-text normal,
+element-text alternate {
+    text-color: @fg;
+}
+
+element-icon {
+    size:           28px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color:     inherit;
+}
+
+message {
+    padding:          10px 18px;
+    border-radius:    100px;
+    background-color: @bg-alt;
+}

@@ -1,7 +1,7 @@
 typeset -U path PATH
 
 path=(
-    "$HOME/.local/bin:$PATH"
+    "$HOME/.local/bin"
     "$HOME/go/bin"
     $path
 )
@@ -40,7 +40,14 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     alias ngc="nix-collect-garbage -d"
     alias nrs="home-manager switch --flake ~/tnix#macos --impure --option warn-dirty false"
     alias nfu="nix flake update --flake ~/tnix"
-    alias brs='brew bundle install --file="$HOME/tnix/hosts/macos/Brewfile" && brew bundle cleanup --file="$HOME/nixconf/hosts/macos/Brewfile" --force --zap'
+    alias brs='brew bundle install --file="$HOME/tnix/hosts/macos/Brewfile" && brew bundle cleanup --file="$HOME/tnix/hosts/macos/Brewfile" --force --zap'
+fi
+
+if [[ "$OSTYPE" == "linux"* ]]; then
+    # Nix Aliases
+    alias ngc="nix-collect-garbage -d"
+    alias nrs="home-manager switch --flake ~/tnix#arch --impure --option warn-dirty false"
+    alias nfu="nix flake update --flake ~/tnix"
 fi
 
 # Zsh Configurations

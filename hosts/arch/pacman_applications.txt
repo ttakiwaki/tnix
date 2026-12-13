@@ -1,0 +1,39 @@
+# System
+networkmanager
+bluez
+linux-wifi-hotspot
+proton-vpn-gtk-app
+firejail
+nix
+flatpak
+yay
+pavucontrol
+base-devel
+git
+
+# Display Managers
+ly
+hyprland
+quickshell
+awww
+rofi
+hyprpicker
+grim
+slurp
+wl-clipboard
+playerctl
+fcitx5
+
+# GPU-accelerated
+kitty
+mpv
+steam
+prismlauncher
+wine
+zed
+vesktop-bin
+firefox
+zen-browser-bin
+dolphin
+blueman
+network-manager-applet
