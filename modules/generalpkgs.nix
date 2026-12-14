@@ -27,6 +27,7 @@
     # Development
     nixd
     go
+    gopls
     nodejs
     pyright
     ruff

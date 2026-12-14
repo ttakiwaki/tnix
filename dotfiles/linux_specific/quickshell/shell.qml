@@ -1,10 +1,7 @@
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import Quickshell.Hyprland
-import Quickshell.Services.Mpris
 import QtQuick
-import QtQuick.Layouts
 
 ShellRoot {
     id: root
@@ -111,409 +108,46 @@ ShellRoot {
                 Behavior on color { ColorAnimation { duration: 250 } }
                 Behavior on border.color { ColorAnimation { duration: 250 } }
 
-                // --- LEFT: Fixed & Clean Hyprland Workspaces (1 - 5) ---
-                Row {
+                LeftSection {
                     anchors {
                         left: parent.left
                         leftMargin: 10
                         verticalCenter: parent.verticalCenter
                     }
-                    spacing: 6
 
-                    Repeater {
-                        model: 5
-
-                        Rectangle {
-                            required property int index
-                            property int wsId: index + 1
-                            property bool isActive: Hyprland.focusedMonitor?.activeWorkspace?.id === wsId
-
-                            property bool isOccupied: {
-                                let list = Hyprland.workspaces.values;
-                                for (let i = 0; i < list.length; i++) {
-                                    if (list[i].id === wsId) return true;
-                                }
-                                return false;
-                            }
-
-                            implicitWidth: isActive ? 32 : 24
-                            width: implicitWidth
-                            height: 22
-                            radius: 6
-
-                            color: isActive
-                                   ? root.cAccent
-                                   : (isOccupied ? Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.22) : "transparent")
-                            border.color: isActive
-                                          ? "transparent"
-                                          : (isOccupied
-                                             ? Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.45)
-                                             : Qt.rgba(root.cFg.r, root.cFg.g, root.cFg.b, 0.15))
-                            border.width: 1
-
-                            Behavior on implicitWidth {
-                                NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
-                            }
-                            Behavior on color {
-                                ColorAnimation { duration: 150 }
-                            }
-
-                            Text {
-                                anchors.centerIn: parent
-                                text: parent.wsId
-                                color: parent.isActive
-                                       ? root.cBg
-                                       : (parent.isOccupied ? root.cFg : Qt.rgba(root.cFg.r, root.cFg.g, root.cFg.b, 0.45))
-                                font.family: "JetBrains Mono"
-                                font.pixelSize: 12
-                                font.bold: parent.isActive
-                            }
-
-                            MouseArea {
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: Hyprland.dispatch("workspace " + parent.wsId)
-                            }
-                        }
-                    }
+                    cBg: root.cBg
+                    cFg: root.cFg
+                    cAccent: root.cAccent
                 }
 
-                // --- CENTER (When Playing): [Gradient Cava] [Marquee Title] [Gradient Cava] ---
-                Row {
-                    id: mediaSection
-                    anchors.centerIn: parent
-                    spacing: 10
+                CenterSection {
+                    anchors.fill: parent
+                    rightWidth: rightSection.width
 
-                    property MprisPlayer activePlayer: Mpris.players.values.length > 0 ? Mpris.players.values[0] : null
-                    property bool isPlaying: activePlayer !== null && activePlayer.playbackState === MprisPlaybackState.Playing
-                    property var cavaValues: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-                    property string fullTrackText: {
-                        if (!activePlayer) return "";
-                        let artist = activePlayer.trackArtist ? activePlayer.trackArtist + " — " : "";
-                        return artist + activePlayer.trackTitle;
-                    }
-
-                    property bool showMedia: isPlaying && activePlayer.trackTitle !== ""
-
-                    opacity: showMedia ? 1.0 : 0.0
-                    visible: opacity > 0
-
-                    Behavior on opacity {
-                        NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
-                    }
-
-                    Process {
-                        id: cavaProc
-                        running: mediaSection.showMedia
-                        command: [
-                            "sh", "-c",
-                            "printf '[general]\\nbars = 12\\nframerate = 60\\n[output]\\nmethod = raw\\nraw_target = /dev/stdout\\ndata_format = ascii\\nascii_max_range = 16\\n' | cava -p /dev/stdin"
-                        ]
-                        stdout: SplitParser {
-                            onRead: data => {
-                                let parts = data.trim().split(";");
-                                let vals = [];
-                                for (let i = 0; i < 12; i++) {
-                                    let v = parseInt(parts[i]);
-                                    vals.push(isNaN(v) ? 0 : v);
-                                }
-                                mediaSection.cavaValues = vals;
-                            }
-                        }
-                    }
-
-                    // Left Cava (Bars 0 to 5, mirrored + Pywal Vertical Gradient)
-                    Row {
-                        spacing: 2
-                        anchors.verticalCenter: parent.verticalCenter
-
-                        Repeater {
-                            model: 6
-
-                            Rectangle {
-                                required property int index
-                                width: 3
-                                height: {
-                                    if (!mediaSection.isPlaying) return 2;
-                                    let val = mediaSection.cavaValues[5 - index] ?? 0;
-                                    return Math.max(2, val);
-                                }
-                                radius: 1.5
-                                anchors.verticalCenter: parent.verticalCenter
-
-                                gradient: Gradient {
-                                    GradientStop { position: 0.0; color: root.cGrad3 }
-                                    GradientStop { position: 0.5; color: root.cGrad2 }
-                                    GradientStop { position: 1.0; color: root.cGrad1 }
-                                }
-
-                                Behavior on height {
-                                    NumberAnimation { duration: 50 }
-                                }
-                            }
-                        }
-                    }
-
-                    // Clickable Marquee Track Title
-                    Item {
-                        id: marqueeContainer
-                        property real maxWidth: 200
-                        property bool overflow: measureText.implicitWidth > maxWidth
-
-                        width: overflow ? maxWidth : measureText.implicitWidth
-                        height: 22
-                        clip: true
-                        anchors.verticalCenter: parent.verticalCenter
-
-                        Text {
-                            id: measureText
-                            visible: false
-                            text: mediaSection.fullTrackText
-                            font.family: "JetBrains Mono"
-                            font.pixelSize: 12
-                        }
-
-                        Text {
-                            id: scrollingText
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: marqueeContainer.overflow
-                                  ? mediaSection.fullTrackText + "   •   " + mediaSection.fullTrackText
-                                  : mediaSection.fullTrackText
-                            color: mediaSection.isPlaying ? root.cFg : Qt.rgba(root.cFg.r, root.cFg.g, root.cFg.b, 0.5)
-                            font.family: "JetBrains Mono"
-                            font.pixelSize: 12
-                            x: 0
-
-                            onTextChanged: {
-                                x = 0;
-                                if (marqueeContainer.overflow) {
-                                    marqueeAnim.restart();
-                                }
-                            }
-
-                            NumberAnimation on x {
-                                id: marqueeAnim
-                                from: 0
-                                to: -(measureText.implicitWidth + measureSpacer.implicitWidth)
-                                duration: Math.max(4000, (measureText.implicitWidth + measureSpacer.implicitWidth) * 28)
-                                loops: Animation.Infinite
-                                running: marqueeContainer.overflow && mediaSection.showMedia
-                            }
-                        }
-
-                        Text {
-                            id: measureSpacer
-                            visible: false
-                            text: "   •   "
-                            font.family: "JetBrains Mono"
-                            font.pixelSize: 12
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: {
-                                if (mediaSection.activePlayer) {
-                                    mediaSection.activePlayer.togglePlaying();
-                                }
-                            }
-                        }
-                    }
-
-                    // Right Cava (Bars 0 to 5 + Pywal Vertical Gradient)
-                    Row {
-                        spacing: 2
-                        anchors.verticalCenter: parent.verticalCenter
-
-                        Repeater {
-                            model: 6
-
-                            Rectangle {
-                                required property int index
-                                width: 3
-                                height: {
-                                    if (!mediaSection.isPlaying) return 2;
-                                    let val = mediaSection.cavaValues[index] ?? 0;
-                                    return Math.max(2, val);
-                                }
-                                radius: 1.5
-                                anchors.verticalCenter: parent.verticalCenter
-
-                                gradient: Gradient {
-                                    GradientStop { position: 0.0; color: root.cGrad3 }
-                                    GradientStop { position: 0.5; color: root.cGrad2 }
-                                    GradientStop { position: 1.0; color: root.cGrad1 }
-                                }
-
-                                Behavior on height {
-                                    NumberAnimation { duration: 50 }
-                                }
-                            }
-                        }
-                    }
+                    cFg: root.cFg
+                    cAccent: root.cAccent
+                    cGrad1: root.cGrad1
+                    cGrad2: root.cGrad2
+                    cGrad3: root.cGrad3
                 }
 
-                // --- DYNAMIC CLOCK: Centered when idle, slides left of rightControls when music plays ---
-                Row {
-                    id: clockSection
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 8
+                RightSection {
+                    id: rightSection
 
-                    // Automatically accounts for the exact width of the Updates + Power buttons
-                    x: mediaSection.showMedia
-                       ? (parent.width - width - rightControls.width - 22)
-                       : (parent.width - width) / 2
-
-                    Behavior on x {
-                        NumberAnimation { duration: 300; easing.type: Easing.OutCubic }
-                    }
-
-                    SystemClock {
-                        id: clock
-                        precision: SystemClock.Seconds
-                    }
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: "󰃭  " + Qt.formatDateTime(clock.date, "ddd, MMM dd")
-                        color: root.cAccent
-                        font.family: "JetBrains Mono"
-                        font.pixelSize: 12
-                        font.bold: true
-                    }
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: "|"
-                        color: Qt.rgba(root.cFg.r, root.cFg.g, root.cFg.b, 0.25)
-                        font.family: "JetBrains Mono"
-                        font.pixelSize: 12
-                    }
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: "󰥔  " + Qt.formatDateTime(clock.date, "hh:mm:ss AP")
-                        color: root.cFg
-                        font.family: "JetBrains Mono"
-                        font.pixelSize: 12
-                        font.bold: true
-                    }
-                }
-
-                // --- RIGHT: Package Updates Pill + Power Button ---
-                Row {
-                    id: rightControls
                     anchors {
                         right: parent.right
                         rightMargin: 10
                         verticalCenter: parent.verticalCenter
                     }
-                    spacing: 6
 
-                    // Package Upgrade Counter Pill
-                    Rectangle {
-                        id: updateBtn
-                        implicitWidth: updateRow.implicitWidth + 14
-                        width: implicitWidth
-                        height: 22
-                        radius: 6
-                        color: updateMouse.containsMouse
-                               ? root.cAccent
-                               : (root.updateCount > 0
-                                  ? Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.22)
-                                  : Qt.rgba(root.cFg.r, root.cFg.g, root.cFg.b, 0.08))
-                        border.color: updateMouse.containsMouse
-                                      ? root.cAccent
-                                      : (root.updateCount > 0
-                                         ? Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.45)
-                                         : Qt.rgba(root.cFg.r, root.cFg.g, root.cFg.b, 0.15))
-                        border.width: 1
+                    cBg: root.cBg
+                    cFg: root.cFg
+                    cAccent: root.cAccent
+                    updateCount: root.updateCount
+                    checkingUpdates: root.checkingUpdates
 
-                        Behavior on color { ColorAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
-                        Behavior on implicitWidth { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-
-                        Row {
-                            id: updateRow
-                            anchors.centerIn: parent
-                            spacing: 5
-
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: root.checkingUpdates ? "󰑐" : "󰏔"
-                                color: updateMouse.containsMouse ? root.cBg : (root.updateCount > 0 ? root.cAccent : root.cFg)
-                                font.family: "JetBrains Mono"
-                                font.pixelSize: 12
-                            }
-
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: root.updateCount
-                                color: updateMouse.containsMouse ? root.cBg : root.cFg
-                                font.family: "JetBrains Mono"
-                                font.pixelSize: 11
-                                font.bold: root.updateCount > 0
-                            }
-                        }
-
-                        MouseArea {
-                            id: updateMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            acceptedButtons: Qt.LeftButton | Qt.RightButton
-                            onClicked: mouse => {
-                                if (mouse.button === Qt.RightButton) {
-                                    // Right-click manually refreshes the count
-                                    updateCheckProc.running = true;
-                                } else {
-                                    // Left-click launches the interactive updater
-                                    runUpdateProc.running = true;
-                                }
-                            }
-                        }
-                    }
-
-                    // Power Button
-                    Rectangle {
-                        id: powerBtn
-                        width: 24
-                        height: 22
-                        radius: 6
-                        color: powerMouse.containsMouse
-                               ? root.cAccent
-                               : Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.15)
-                        border.color: powerMouse.containsMouse
-                                      ? root.cAccent
-                                      : Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.35)
-                        border.width: 1
-
-                        Behavior on color { ColorAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
-
-                        Text {
-                            anchors.centerIn: parent
-                            text: "󰐥"
-                            color: powerMouse.containsMouse ? root.cBg : root.cFg
-                            font.family: "JetBrains Mono"
-                            font.pixelSize: 13
-                        }
-
-                        MouseArea {
-                            id: powerMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: {
-                                Quickshell.execDetached([
-                                    "kitty",
-                                    "--class", "powermenu",
-                                    "--title", "Power Menu",
-                                    "-e", "/home/taki/.config/quickshell/power"
-                                ])
-                            }
-                        }
-                    }
+                    onRefreshRequested: updateCheckProc.running = true
+                    onUpgradeRequested: runUpdateProc.running = true
                 }
             }
         }
