@@ -12,17 +12,9 @@ export EDITOR="nvim"
 export VISUAL="nvim"
 export WALLPAPER_DIR="$HOME/Downloads/Wallpaper"
 
-# Yazi Open Command
-function y() {
-  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-  yazi "$@" --cwd-file="$tmp"
-  if cwd="$(command cat -- "$tmp")" && [[ -n "$cwd" && "$cwd" != "$PWD" ]]; then
-    builtin cd -- "$cwd"
-  fi
-  rm -f -- "$tmp"
-}
-
 ZSH_CONFIG_DIR="${ZSH_CONFIG_DIR:-$HOME/tnix/dotfiles/zsh}"
+
+[[ -f "$ZSH_CONFIG_DIR/general.zsh" ]] && source "$ZSH_CONFIG_DIR/general.zsh"
 
 # OS-Specific Commands
 if [[ "$OSTYPE" == "darwin"* ]]; then
