@@ -6,6 +6,7 @@ in
 {
   imports = [
     ../../modules/generalpkgs.nix
+    ../../modules/linuxpkgs.nix
   ];
 
   home.username = builtins.getEnv "USER";
