@@ -32,6 +32,9 @@ in
   home.file = {
     # Individual Files
     ".zshrc".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/.zshrc";
+
+    # Agent Skills
+    ".agents".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/.agents";
   };
 
   programs.home-manager.enable = true;
