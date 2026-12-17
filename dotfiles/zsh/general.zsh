@@ -11,3 +11,4 @@ function y() {
 # Aliases
 alias n="nvim"
 alias dev="cd ~/dev/"
+alias va="source .venv/bin/activate"

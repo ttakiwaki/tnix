@@ -79,6 +79,7 @@ ShellRoot {
         PanelWindow {
             id: bar
             property var modelData
+            property bool launcherSearchOpen: false
             screen: modelData
 
             anchors {
@@ -90,6 +91,11 @@ ShellRoot {
             exclusiveZone: 40
             implicitHeight: 40
             color: "transparent"
+
+            // Grab keyboard focus only while the in-bar search is open
+            WlrLayershell.keyboardFocus: launcherSearchOpen
+                                         ? WlrKeyboardFocus.Exclusive
+                                         : WlrKeyboardFocus.None
 
             // Translucent Pywal Bar
             Rectangle {
@@ -115,6 +121,9 @@ ShellRoot {
                         verticalCenter: parent.verticalCenter
                     }
 
+                    screenName: modelData.name
+                    searchOpen: bar.launcherSearchOpen
+                    onSearchToggled: function (value) { bar.launcherSearchOpen = value; }
                     cBg: root.cBg
                     cFg: root.cFg
                     cAccent: root.cAccent
