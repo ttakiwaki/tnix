@@ -30,6 +30,21 @@ vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 vim.opt.smartindent = true
 
+-- Web filetypes use 2-space indentation (matches Prettier defaults)
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = {
+        "html", "htmldjango", "css", "scss", "less",
+        "javascript", "javascriptreact", "typescript", "typescriptreact",
+        "json", "jsonc", "yaml", "markdown",
+    },
+    callback = function()
+        vim.opt_local.tabstop = 2
+        vim.opt_local.shiftwidth = 2
+        vim.opt_local.softtabstop = 2
+        vim.opt_local.expandtab = true
+    end,
+})
+
 -- Clean "riced" characters
 vim.opt.fillchars = {
     eob = " ",

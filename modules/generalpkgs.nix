@@ -24,14 +24,18 @@
     zsh-syntax-highlighting
 
     # Development
+    emmet-language-server
     nixd
     go
     gopls
     nodejs
     pyright
     ruff
+    tailwindcss-language-server
     tree-sitter
     uv
+    vscode-langservers-extracted
+    vtsls
     # glow - until it updates to v3.1.0
 
     # Fonts
