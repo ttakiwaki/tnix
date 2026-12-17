@@ -6,5 +6,6 @@
     sketchybar
     jankyborders
     mpv
+    btop
   ];
 }
