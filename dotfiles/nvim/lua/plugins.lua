@@ -64,7 +64,9 @@ statusline.setup({
 require("snacks").setup({
     indent = { enabled = true },
 })
-require("mini.notify").setup()
+-- lsp_progress off: pyright sends $/progress ("pyright: (100%)") on every
+-- edit/re-analysis, which mini.notify would toast on every line typed
+require("mini.notify").setup({ lsp_progress = { enable = false } })
 require("mini.diff").setup()
 local hour = tonumber(os.date("%H"))
 local greeting = (hour < 12 and "Good morning") or (hour < 18 and "Good afternoon") or "Good evening"
