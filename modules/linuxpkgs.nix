@@ -3,7 +3,7 @@
 {
   home.packages = with pkgs; [
     # Applications
-    btop-cuda
+    cliphist
   ];
 }
 

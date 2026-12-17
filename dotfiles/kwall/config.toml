@@ -4,4 +4,4 @@
 enabled = ["rex", "jankyborders"]
 
 [integrations.linux]
-enabled = ["hyprland-lua"]
+enabled = ["hyprland-lua", "cava"]

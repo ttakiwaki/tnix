@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
@@ -73,6 +74,16 @@ ShellRoot {
         }
     }
 
+    // --- Clipboard history (toggled via `qs ipc call clipboard toggle`) ---
+    property bool clipboardOpen: false
+
+    IpcHandler {
+        target: "clipboard"
+        function toggle() { root.clipboardOpen = !root.clipboardOpen; }
+        function open() { root.clipboardOpen = true; }
+        function close() { root.clipboardOpen = false; }
+    }
+
     Variants {
         model: Quickshell.screens
 
@@ -91,6 +102,19 @@ ShellRoot {
             exclusiveZone: 40
             implicitHeight: 40
             color: "transparent"
+
+            // Launcher and clipboard history are mutually exclusive
+            onLauncherSearchOpenChanged: {
+                if (launcherSearchOpen) root.clipboardOpen = false;
+            }
+
+            Connections {
+                target: root
+                function onClipboardOpenChanged() {
+                    if (root.clipboardOpen && bar.launcherSearchOpen)
+                        bar.launcherSearchOpen = false;
+                }
+            }
 
             // Grab keyboard focus only while the in-bar search is open
             WlrLayershell.keyboardFocus: launcherSearchOpen
@@ -159,6 +183,23 @@ ShellRoot {
                     onUpgradeRequested: runUpdateProc.running = true
                 }
             }
+        }
+    }
+
+    // --- Clipboard history dropdown (one per screen, shown on the focused one) ---
+    Variants {
+        model: Quickshell.screens
+
+        ClipboardPanel {
+            open: root.clipboardOpen
+            cBg: root.cBg
+            cFg: root.cFg
+            cAccent: root.cAccent
+            cGrad1: root.cGrad1
+            cGrad2: root.cGrad2
+            cGrad3: root.cGrad3
+
+            onCloseRequested: root.clipboardOpen = false
         }
     }
 }

@@ -29,6 +29,7 @@ in
     "yazi".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/yazi";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/nvim";
     "rofi".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/linux_specific/rofi";
+    "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/linux_specific/cava";
     "zsh".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/zsh";
     "kwall".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/kwall";
   };
