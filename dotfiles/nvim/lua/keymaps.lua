@@ -42,6 +42,13 @@ vim.keymap.set("n", "<leader>rp", function()
     require("toggleterm").exec(cmd, 1, nil, nil, "float", nil, false)
 end, { desc = "Run Python File" })
 
+vim.keymap.set("n", "<leader>rg", function()
+    vim.cmd("write")
+    local dir = vim.fn.expand("%:p:h")
+    local cmd = "cd " .. vim.fn.shellescape(dir) .. " && go run ."
+    require("toggleterm").exec(cmd, 1, nil, nil, "float", nil, false)
+end, { desc = "Run Go Package" })
+
 vim.keymap.set("n", "<leader>ro", function()
     vim.cmd("write")
     vim.ui.open(vim.fn.expand("%:p"))
