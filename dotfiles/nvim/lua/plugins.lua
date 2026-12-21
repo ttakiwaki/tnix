@@ -165,6 +165,10 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Autocomplete (replaces nvim-cmp)
 require("blink.cmp").setup({
     keymap = { preset = "enter" },
+    signature = {
+        enabled = true,
+        window = { border = "none" },
+    },
     completion = {
         menu = { border = "none" },
         documentation = {
