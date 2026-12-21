@@ -56,7 +56,10 @@ end, { desc = "Open File in Browser" })
 
 -- LSP shortcuts
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to Definition" })
-vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover Docs" })
+local function show_hover()
+    vim.lsp.buf.hover({ silent = true, border = "rounded", focusable = false })
+end
+vim.keymap.set("n", "K", show_hover, { desc = "Hover Docs" })
 vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code Action" })
 
 -- Show the LSP hover docs (signature + docs) automatically when resting on a symbol
@@ -69,7 +72,7 @@ vim.api.nvim_create_autocmd("CursorHold", {
         local bufnr = vim.api.nvim_get_current_buf()
         for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
             if client.server_capabilities.hoverProvider then
-                vim.lsp.buf.hover({ silent = true, border = "rounded" })
+                show_hover()
                 return
             end
         end
