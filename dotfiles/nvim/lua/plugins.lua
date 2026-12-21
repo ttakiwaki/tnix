@@ -64,6 +64,7 @@ statusline.setup({
                     nil_ls = "nix",
                     pyright = "py",
                     gopls = "go",
+                    oxlint = "oxc",
                 }
                 local names = {}
                 for _, c in ipairs(clients) do
@@ -192,7 +193,7 @@ vim.lsp.config("vtsls", {
     },
 })
 vim.lsp.enable({
-    "lua_ls", "nil_ls", "pyright", "gopls", "ruff",
+    "lua_ls", "nil_ls", "pyright", "gopls", "ruff", "oxlint",
     "vtsls", "html", "cssls", "jsonls", "emmet_language_server", "tailwindcss",
 })
 

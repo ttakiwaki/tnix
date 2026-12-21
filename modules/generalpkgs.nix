@@ -30,6 +30,7 @@
     golangci-lint
     gopls
     nodejs
+    oxlint
     pyright
     ruff
     tailwindcss-language-server
