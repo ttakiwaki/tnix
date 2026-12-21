@@ -75,6 +75,21 @@ vim.api.nvim_create_autocmd("CursorHold", {
         end
     end,
 })
+
+-- LSP hover floats are markdown with conceallevel=2, but concealcursor="" keeps
+-- the cursor line (the opening ```lang fence) visible. Conceal it too so only
+-- the rendered signature/docs show.
+vim.api.nvim_create_autocmd("FileType", {
+    group = "LspHoverDocs",
+    pattern = "markdown",
+    callback = function(args)
+        for _, win in ipairs(vim.fn.win_findbuf(args.buf)) do
+            if vim.api.nvim_win_get_config(win).relative ~= "" and vim.w[win].lsp_floating_bufnr then
+                vim.wo[win].concealcursor = "nvic"
+            end
+        end
+    end,
+})
 vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { desc = "Rename Symbol" })
 vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 vim.keymap.set({ "n", "v" }, "<leader>cf", function()
