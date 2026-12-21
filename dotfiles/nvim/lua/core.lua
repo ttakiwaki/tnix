@@ -12,6 +12,7 @@ vim.opt.signcolumn = "yes"
 vim.opt.wrap = false
 vim.opt.scrolloff = 8
 vim.opt.mouse = "a"
+vim.opt.mousemoveevent = true -- Enable <MouseMove> for mouse-rest hover docs
 vim.opt.clipboard = "unnamedplus"
 
 -- Better UX defaults
