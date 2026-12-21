@@ -167,7 +167,6 @@ require("blink.cmp").setup({
     keymap = { preset = "enter" },
     signature = {
         enabled = true,
-        trigger = { enabled = false },
         window = { border = "none" },
     },
     completion = {
@@ -212,33 +211,6 @@ vim.diagnostic.config({
             [vim.diagnostic.severity.HINT]  = "󰌵 ",
         },
     },
-})
-
--- Signature help when resting the cursor on a symbol (like hover in Zed/VS Code)
-vim.api.nvim_create_autocmd("CursorHold", {
-    group = vim.api.nvim_create_augroup("LspSignatureHover", { clear = true }),
-    callback = function()
-        if vim.fn.expand("<cword>") == "" then
-            return
-        end
-        local bufnr = vim.api.nvim_get_current_buf()
-        for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
-            if client.server_capabilities.signatureHelpProvider then
-                -- Sources are lazy-loaded on insert; initialise the LSP source
-                -- so signature help works while just hovering in normal mode.
-                require("blink.cmp.sources.lib").get_provider_by_id("lsp")
-                require("blink.cmp").show_signature()
-                return
-            end
-        end
-    end,
-})
-
-vim.api.nvim_create_autocmd("CursorMoved", {
-    group = "LspSignatureHover",
-    callback = function()
-        require("blink.cmp").hide_signature()
-    end,
 })
 
 -- Differentiate plain HTML from Jinja/HTMX HTML templates
