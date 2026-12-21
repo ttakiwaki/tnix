@@ -27,6 +27,7 @@
     emmet-language-server
     nixd
     go
+    golangci-lint
     gopls
     nodejs
     pyright
