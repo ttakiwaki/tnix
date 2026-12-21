@@ -28,6 +28,16 @@ prepend_dirs = [
   { name = "Videos",      text = "\uf447", fg = "lightblue" },
 ]
 
+# Go: use the "GO" wordmark (seti-go2) instead of the default gopher.
+prepend_files = [
+  { name = "go.mod",  text = "\ue65e", fg = "cyan" },
+  { name = "go.sum",  text = "\ue65e", fg = "cyan" },
+  { name = "go.work", text = "\ue65e", fg = "cyan" },
+]
+prepend_exts = [
+  { name = "go", text = "\ue65e", fg = "cyan" },
+]
+
 # Generic folders and symlinked directories.
 prepend_conds = [
   { if = "dir & link",    text = "\uf481", fg = "lightblue" },
