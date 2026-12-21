@@ -1,5 +1,18 @@
 [opener]
 edit = [{ run = "nvim %s", block = true, for = "unix" }]
 
+[open]
+# Some valid ZIPs are misdetected by `file` as OOXML/octet-stream
+# (e.g. archives containing certain XML-ish files). Match archive
+# extensions before Yazi falls back to xdg-open.
+prepend_rules = [
+  { url = "*.{zip,rar,7z,tar,gz,tgz,xz,zst,bz2,bzip2,lzma,cpio,arj,xar,iso}", use = [ "extract", "reveal" ] },
+]
+
+[plugin]
+prepend_previewers = [
+  { url = "*.{zip,rar,7z,tar,gz,tgz,xz,zst,bz2,bzip2,lzma,cpio,arj,xar,iso}", run = "archive" },
+]
+
 [mgr]
 show_hidden = false

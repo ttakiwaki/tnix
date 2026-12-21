@@ -24,16 +24,12 @@ vim.pack.add({
     "https://github.com/folke/snacks.nvim",
     "https://github.com/vyfor/cord.nvim",
     { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("*") },
-    "https://github.com/MeanderingProgrammer/render-markdown.nvim",
 })
 
 -- Icons & UI Polish
 require("mini.icons").setup()
 
--- Markdown rendering (in-buffer, uses treesitter markdown parser + mini.icons)
-require("render-markdown").setup({
-    completions = { lsp = { enabled = true } },
-})
+-- Markdown editing ergonomics
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "markdown",
     callback = function()
@@ -133,7 +129,6 @@ miniclue.setup({
         { mode = "n", keys = "<Leader>c", desc = "+Code" },
         { mode = "n", keys = "<Leader>r", desc = "+Run" },
         { mode = "n", keys = "<Leader>t", desc = "+Toggle" },
-        { mode = "n", keys = "<Leader>tm", desc = "Toggle Markdown Render" },
     },
 })
 

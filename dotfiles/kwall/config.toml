@@ -1,5 +1,8 @@
 # kwall — env vars override this file; [*.darwin]/[*.linux] override base lists.
 
+[wallpaper]
+allow_gifs = true
+
 [integrations.darwin]
 enabled = ["rex", "jankyborders"]
 

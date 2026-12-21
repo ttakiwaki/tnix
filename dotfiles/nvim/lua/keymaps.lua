@@ -6,9 +6,6 @@ vim.keymap.set("n", "<leader>fg", "<cmd>Pick grep_live<CR>", { desc = "Live Grep
 vim.keymap.set("n", "<leader>fb", "<cmd>Pick buffers<CR>", { desc = "Find Buffers" })
 vim.keymap.set("n", "<leader>e", function() require("mini.files").open() end, { desc = "File Explorer" })
 vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm<CR>", { desc = "Toggle Terminal" })
-vim.keymap.set("n", "<leader>tm", function()
-    require("render-markdown").buf_toggle()
-end, { desc = "Toggle Markdown Render" })
 
 -- Discord Rich Presence (cord.nvim) — off by default, toggle with <leader>td
 local cord_initialized = false
