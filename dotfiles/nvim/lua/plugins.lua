@@ -48,13 +48,30 @@ statusline.setup({
             local diagnostics   = statusline.section_diagnostics({ trunc_width = 75 })
             local filename      = statusline.section_filename({ trunc_width = 140 })
             local fileinfo      = statusline.section_fileinfo({ trunc_width = 120 })
+            if vim.bo.fileencoding == "utf-8" and vim.bo.fileformat == "unix" then
+                fileinfo = fileinfo:gsub("utf%-8%[unix%] ", "")
+            end
             local location      = "%l:%c │ %p%%"
 
             local clients = vim.lsp.get_clients({ bufnr = 0 })
             local lsp = ""
             if #clients > 0 then
-                local names = vim.tbl_map(function(c) return c.name end, clients)
-                lsp = " " .. table.concat(names, ", ")
+                local aliases = {
+                    emmet_language_server = "emmet",
+                    tailwindcss = "tailwind",
+                    vtsls = "ts",
+                    lua_ls = "lua",
+                    nil_ls = "nix",
+                    pyright = "py",
+                    gopls = "go",
+                }
+                local names = {}
+                for _, c in ipairs(clients) do
+                    names[#names + 1] = aliases[c.name]
+                        or c.name:gsub("_language_server$", ""):gsub("_ls$", "")
+                end
+                table.sort(names)
+                lsp = " " .. table.concat(names, " ")
             end
 
             return statusline.combine_groups({
@@ -133,7 +150,10 @@ miniclue.setup({
 })
 
 -- Treesitter (AST syntax highlighting & indentation for nvim-treesitter main branch)
-require("nvim-treesitter").install({ "lua", "nix", "python", "go", "typescript", "markdown", "bash" })
+require("nvim-treesitter").install({
+    "lua", "nix", "python", "go", "typescript", "markdown", "bash",
+    "html", "css", "scss", "javascript", "tsx", "json",
+})
 
 vim.api.nvim_create_autocmd("FileType", {
     callback = function(args)
@@ -165,7 +185,16 @@ vim.lsp.config("pyright", {
         end
     end,
 })
-vim.lsp.enable({ "lua_ls", "nil_ls", "pyright", "gopls", "ruff" })
+vim.lsp.config("vtsls", {
+    settings = {
+        typescript = { updateImportsOnFileMove = { enabled = "always" } },
+        javascript = { updateImportsOnFileMove = { enabled = "always" } },
+    },
+})
+vim.lsp.enable({
+    "lua_ls", "nil_ls", "pyright", "gopls", "ruff",
+    "vtsls", "html", "cssls", "jsonls", "emmet_language_server", "tailwindcss",
+})
 
 vim.diagnostic.config({
     virtual_text = { prefix = "●" },
@@ -207,8 +236,12 @@ require("conform").setup({
         html = { "prettier" },
         htmldjango = { "prettier_jinja" },
         css = { "prettier" },
+        scss = { "prettier" },
+        less = { "prettier" },
         javascript = { "prettier" },
+        javascriptreact = { "prettier" },
         typescript = { "prettier" },
+        typescriptreact = { "prettier" },
         json = { "prettier" },
         yaml = { "prettier" },
         markdown = { "prettier" },

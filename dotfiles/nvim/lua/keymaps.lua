@@ -42,6 +42,11 @@ vim.keymap.set("n", "<leader>rp", function()
     require("toggleterm").exec(cmd, 1, nil, nil, "float", nil, false)
 end, { desc = "Run Python File" })
 
+vim.keymap.set("n", "<leader>ro", function()
+    vim.cmd("write")
+    vim.ui.open(vim.fn.expand("%:p"))
+end, { desc = "Open File in Browser" })
+
 -- LSP shortcuts
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to Definition" })
 vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover Docs" })

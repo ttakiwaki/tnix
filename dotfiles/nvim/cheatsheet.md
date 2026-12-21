@@ -31,6 +31,7 @@
 | `<Space>tt` | Normal            | Toggle floating terminal                       |
 | `<Space>td` | Normal            | Toggle Discord Rich Presence (`cord.nvim`, off by default) |
 | `<Space>rp` | Normal            | Save & run current Python file in terminal     |
+| `<Space>ro` | Normal            | Save & open current file in browser            |
 | `Ctrl+\ Ctrl+n` | Terminal      | Exit typing mode to Normal mode                |
 
 ## Autocomplete (`blink.cmp` — Insert Mode)
@@ -42,6 +43,8 @@
 | `Ctrl+e`            | Close menu                 |
 | `Ctrl+Space`        | Trigger menu / toggle docs |
 | `Ctrl+b` / `Ctrl+f` | Scroll docs up / down      |
+
+Emmet abbreviations (e.g. `div.card>ul>li*3`) complete via blink in HTML/CSS/JSX — press `Enter` to expand. Web files (HTML/CSS/JS/TS/JSON/YAML/Markdown) use 2-space indent and format on save with Prettier.
 
 ## Editing & Navigation (`mini.surround`, `mini.ai`)
 
