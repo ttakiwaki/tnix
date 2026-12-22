@@ -25,12 +25,15 @@ if [[ "$OSTYPE" == "linux"* ]]; then
   [[ -f "$ZSH_CONFIG_DIR/linux.zsh" ]] && source "$ZSH_CONFIG_DIR/linux.zsh"
 fi
 
-if [[ -f ~/.zshrc.local ]]; then
-    source ~/.zshrc.local
-fi
-
 # Zsh Configurations
 PROMPT="%F{5}%n%f@%F{2}%M%f %F{6}%~%f> "
 source ~/.nix-profile/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source ~/.nix-profile/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+
+if [[ -f ~/.zshrc.local ]]; then
+    source ~/.zshrc.local
+fi
+
+
 export PATH="$HOME/bin:$PATH"
