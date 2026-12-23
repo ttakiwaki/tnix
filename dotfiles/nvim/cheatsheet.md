@@ -29,7 +29,6 @@
 | :---------- | :---------------- | :--------------------------------------------- |
 | `Ctrl+\`    | Normal / Terminal | Toggle floating terminal                       |
 | `<Space>tt` | Normal            | Toggle floating terminal                       |
-| `<Space>td` | Normal            | Toggle Discord Rich Presence (`cord.nvim`, off by default) |
 | `<Space>rp` | Normal            | Save & run current Python file in terminal     |
 | `<Space>rg` | Normal            | Save & build Go binary into project `bin/`      |
 | `<Space>ro` | Normal            | Save & open current file in browser            |

@@ -1,20 +1,6 @@
 -- ==========================================================================
 -- 3. PLUGINS (Built-in vim.pack in Neovim 0.12+)
 -- ==========================================================================
-vim.g.cord_defer_startup = true -- Keep Discord Rich Presence off until toggled on
-
-vim.api.nvim_create_autocmd("PackChanged", {
-    callback = function(ev)
-        local name, kind = ev.data.spec.name, ev.data.kind
-        if name == "cord.nvim" and (kind == "install" or kind == "update") then
-            if not ev.data.active then
-                vim.cmd.packadd("cord.nvim")
-            end
-            pcall(vim.cmd, "Cord update")
-        end
-    end,
-})
-
 vim.pack.add({
     "https://github.com/nvim-mini/mini.nvim",
     "https://github.com/nvim-treesitter/nvim-treesitter",
@@ -22,7 +8,6 @@ vim.pack.add({
     "https://github.com/akinsho/toggleterm.nvim",
     "https://github.com/stevearc/conform.nvim",
     "https://github.com/folke/snacks.nvim",
-    "https://github.com/vyfor/cord.nvim",
     { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("*") },
 })
 

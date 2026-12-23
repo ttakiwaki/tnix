@@ -7,26 +7,6 @@ vim.keymap.set("n", "<leader>fb", "<cmd>Pick buffers<CR>", { desc = "Find Buffer
 vim.keymap.set("n", "<leader>e", function() require("mini.files").open() end, { desc = "File Explorer" })
 vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm<CR>", { desc = "Toggle Terminal" })
 
--- Discord Rich Presence (cord.nvim) — off by default, toggle with <leader>td
-local cord_initialized = false
-local cord_enabled = false
-vim.keymap.set("n", "<leader>td", function()
-    if not cord_initialized then
-        require("cord").setup({
-            display = {
-                theme = "atom",
-                flavor = "accent",
-            },
-        })
-        cord_initialized = true
-        cord_enabled = true
-        vim.notify("Discord Rich Presence: ON", vim.log.levels.INFO)
-        return
-    end
-    vim.cmd("Cord toggle")
-    cord_enabled = not cord_enabled
-    vim.notify("Discord Rich Presence: " .. (cord_enabled and "ON" or "OFF"), vim.log.levels.INFO)
-end, { desc = "Toggle Discord Presence" })
 vim.keymap.set("n", "<leader>rp", function()
     vim.cmd("write")
     local file = vim.fn.shellescape(vim.fn.expand("%:p"))
