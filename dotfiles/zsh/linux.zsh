@@ -1,6 +1,6 @@
 # Nix Aliases
 alias ngc="nix-collect-garbage -d"
-case "$(hostname -s)" in
+case "${HOST%%.*}" in
   ashikaga) nix_host="ashikaga" ;;
   *)        nix_host="arch" ;;
 esac
