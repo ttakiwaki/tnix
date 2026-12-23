@@ -1,7 +1,12 @@
+tap "anomalyco/tap"
+
+brew "glow"
 brew "media-control"
 brew "opencode"
-brew "glow"
+brew "yt-dlp"
 
 cask "android-platform-tools"
 cask "kitty"
+cask "anomalyco/tap/spaceman", trusted: true
+cask "tinycast"
 cask "vorssaint"
