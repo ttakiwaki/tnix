@@ -5,7 +5,8 @@ let
 in
 {
   imports = [
-    ../../modules/generalpkgs.nix
+    ../../modules/corepkgs.nix
+    ../../modules/extrapkgs.nix
     ../../modules/linuxpkgs.nix
   ];
 

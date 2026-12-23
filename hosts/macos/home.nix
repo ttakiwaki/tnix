@@ -6,7 +6,8 @@ in
 {
   imports = [
     ../../modules/macpkgs.nix
-    ../../modules/generalpkgs.nix
+    ../../modules/corepkgs.nix
+    ../../modules/extrapkgs.nix
   ];
 
   home.username = builtins.getEnv "USER";
