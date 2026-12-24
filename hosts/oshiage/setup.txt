@@ -1,0 +1,3 @@
+sudo nix-store --init
+
+nix --extra-experimental-features "nix-command flakes" run home-manager/master -- switch --flake ~/tnix#oshiage --impure -b backup

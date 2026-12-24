@@ -66,24 +66,39 @@ Item {
 
         const id = line.substring(0, tab);
         const preview = line.substring(tab + 1);
+        const trimmed = preview.trim();
+        const singleLine = preview.replace(/\s+/g, " ").trim();
         const match = preview.match(/^\[\[\s*binary data.*?\s(png|jpe?g|webp|gif|bmp)\s+(\d+)x(\d+)\s*\]\]$/i);
         const isImage = preview.indexOf("[[ binary data") === 0;
 
         let ext = "png";
         let meta = "";
+        let kind = "text";
+        let colorValue = "";
+
         if (isImage) {
+            kind = "image";
             if (match) {
                 ext = match[1].toLowerCase().replace("jpeg", "jpg");
                 meta = match[1].toUpperCase() + "  " + match[2] + "×" + match[3];
             } else {
                 meta = "IMAGE";
             }
+        } else if (/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(trimmed)) {
+            kind = "color";
+            colorValue = trimmed;
+        } else if (/^https?:\/\/\S+$/i.test(trimmed)) {
+            kind = "url";
         }
 
         root._parsed.push({
             id: id,
             preview: preview,
+            singleLine: singleLine,
             isImage: isImage,
+            kind: kind,
+            colorValue: colorValue,
+            charCount: preview.length,
             ext: ext,
             meta: meta
         });
@@ -172,9 +187,10 @@ Item {
 
     function moveSelection(delta) {
         if (root.filtered.length === 0) return;
+        const maxIdx = root.filtered.length - 1;
         let i = root.selectedIndex + delta;
-        if (i < 0) i = root.filtered.length - 1;
-        if (i >= root.filtered.length) i = 0;
+        if (i < 0) i = 0;
+        if (i > maxIdx) i = maxIdx;
         root.selectedIndex = i;
     }
 

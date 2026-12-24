@@ -2,6 +2,7 @@
 
 let
   dotfilesDir = "${config.home.homeDirectory}/tnix/dotfiles";
+  currentDir = "${config.home.homeDirectory}/tnix/hosts/macos";
 in
 {
   imports = [
@@ -19,11 +20,11 @@ in
 
   xdg.configFile = {
     # Configuration Directories
-    "kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/mac_specific/kitty";
+    "kitty".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/kitty";
     "btop".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/btop";
     "fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/fastfetch";
-    "sketchybar".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/mac_specific/sketchybar";
-    "borders".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/mac_specific/borders";
+    "sketchybar".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/sketchybar";
+    "borders".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/borders";
     "yazi".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/yazi";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/nvim";
     "zed".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/zed";

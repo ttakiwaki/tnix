@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import QtQuick.Effects
+import "overlays"
 import "sections"
 import "services"
 
@@ -12,9 +13,13 @@ PanelWindow {
     required property UiState ui
     required property Media media
     required property Launcher launcher
+    required property Clipboard clipboard
 
     readonly property bool launcherSearchOpen: ui.launcherOpen
                                                && ui.focusedScreenName === modelData.name
+    readonly property bool clipboardDrawerOpen: ui.clipboardOpen
+                                                && ui.focusedScreenName === modelData.name
+    readonly property int clipboardHeight: 132
 
     screen: modelData
 
@@ -24,23 +29,29 @@ PanelWindow {
         right: true
     }
 
-    exclusiveZone: Theme.barHeight
-    implicitHeight: Theme.barHeight
+    // Expanding this single layer surface pushes tiled window tops down,
+    // revealing clean wallpaper directly beneath the bar for bare-ink clipboard content.
+    exclusiveZone: implicitHeight
+    implicitHeight: Theme.barHeight + (clipboardDrawerOpen ? clipboardHeight : 0)
     color: "transparent"
 
-    // Grab keyboard focus only while the in-bar search is open
-    WlrLayershell.keyboardFocus: launcherSearchOpen
+    // Grab keyboard focus while either the launcher prompt or clipboard drawer is open.
+    WlrLayershell.keyboardFocus: (launcherSearchOpen || clipboardDrawerOpen)
                                  ? WlrKeyboardFocus.Exclusive
                                  : WlrKeyboardFocus.None
 
     // Bare terminal-style ink that floats directly over the wallpaper.
     Item {
         id: barContent
-        anchors.fill: parent
-        anchors.leftMargin: Theme.barPaddingX
-        anchors.rightMargin: Theme.barPaddingX
-        anchors.topMargin: Theme.barPaddingY
-        anchors.bottomMargin: Theme.barPaddingY
+        anchors {
+            top: parent.top
+            left: parent.left
+            right: parent.right
+            leftMargin: Theme.barPaddingX
+            rightMargin: Theme.barPaddingX
+            topMargin: Theme.barPaddingY
+        }
+        height: Theme.barHeight - Theme.barPaddingY * 2
 
         // Soft pywal-tinted halo keeps the text readable on any wallpaper.
         layer.enabled: true
@@ -81,5 +92,20 @@ PanelWindow {
                 verticalCenter: parent.verticalCenter
             }
         }
+    }
+
+    // --- Clipboard history drawer, occupying the reserved space right below the bar ---
+    ClipboardPanel {
+        id: clipboardPanel
+        anchors {
+            top: parent.top
+            topMargin: Theme.barHeight
+            left: parent.left
+            right: parent.right
+            bottom: parent.bottom
+        }
+        active: bar.clipboardDrawerOpen
+        ui: bar.ui
+        clipboard: bar.clipboard
     }
 }

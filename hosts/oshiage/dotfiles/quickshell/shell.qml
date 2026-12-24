@@ -1,6 +1,5 @@
 import Quickshell
 import QtQuick
-import "overlays"
 import "services"
 
 ShellRoot {
@@ -17,14 +16,6 @@ ShellRoot {
             ui: uiState
             media: mediaService
             launcher: launcherService
-        }
-    }
-
-    // --- Clipboard history dropdown (one per screen, shown on the focused one) ---
-    Variants {
-        model: Quickshell.screens
-        ClipboardPanel {
-            ui: uiState
             clipboard: clipboardService
         }
     }

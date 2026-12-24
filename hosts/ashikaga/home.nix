@@ -2,6 +2,7 @@
 
 let
   dotfilesDir = "${config.home.homeDirectory}/tnix/dotfiles";
+  currentDir = "${config.home.homeDirectory}/tnix/hosts/oshiage";
 in
 {
   imports = [
@@ -20,14 +21,14 @@ in
 
   xdg.configFile = {
     # Configuration Directories
-    "kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/linux_specific/kitty";
+    "kitty".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/kitty";
     "btop".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/btop";
     "fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/fastfetch";
     "quickshell".source =
-      config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/linux_specific/quickshell";
+      config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/quickshell";
     "yazi".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/yazi";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/nvim";
-    "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/linux_specific/cava";
+    "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/cava";
     "zsh".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/zsh";
     "kwall".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/kwall";
   };

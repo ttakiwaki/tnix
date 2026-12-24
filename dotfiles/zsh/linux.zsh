@@ -2,7 +2,7 @@
 alias ngc="nix-collect-garbage -d"
 case "${HOST%%.*}" in
   ashikaga) nix_host="ashikaga" ;;
-  *)        nix_host="arch" ;;
+  *)        nix_host="oshiage" ;;
 esac
 alias nrs="home-manager switch --flake ~/tnix#${nix_host} --impure --option warn-dirty false"
 alias nfu="nix flake update --flake ~/tnix"
