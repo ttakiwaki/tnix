@@ -33,6 +33,16 @@ Item {
         return best;
     }
 
+    // Remaining suffix of the best match when it starts with the query.
+    readonly property string completionSuffix: {
+        const q = root.query;
+        if (!q || !root.bestMatch) return "";
+        const name = root.bestMatch.name || "";
+        if (name.toLowerCase().startsWith(q.toLowerCase()))
+            return name.substring(q.length);
+        return "";
+    }
+
     function fuzzyScore(q, entry) {
         let best = root.scoreText(q, entry.name || "");
         const generic = root.scoreText(q, entry.genericName || "");

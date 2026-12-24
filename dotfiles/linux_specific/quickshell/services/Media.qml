@@ -37,11 +37,40 @@ Item {
     // so playback can be resumed from the bar.
     readonly property bool showMedia: activePlayer !== null && !!activePlayer.trackTitle
 
-    property var cavaValues: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    // Six normalized 0..1 bands: bass to treble, smoothed over time.
+    property var bands: [0, 0, 0, 0, 0, 0]
+
+    onIsPlayingChanged: {
+        if (!root.isPlaying)
+            root.bands = [0, 0, 0, 0, 0, 0];
+    }
 
     function togglePlayback() {
         if (activePlayer && activePlayer.canTogglePlaying)
             activePlayer.togglePlaying();
+    }
+
+    function updateBands(vals) {
+        const prev = root.bands;
+        const next = [];
+
+        // Fold the 12 cava bands into 6 full-spectrum groups.
+        for (let g = 0; g < 6; g++) {
+            let max = 0;
+            let sum = 0;
+            for (let i = g * 2; i < g * 2 + 2; i++) {
+                const v = vals[i] ?? 0;
+                max = Math.max(max, v);
+                sum += v;
+            }
+            const target = Math.min(1, ((max + sum / 2) / 2) / 16);
+            const p = prev[g] ?? 0;
+
+            // Fast attack, slow release so bars rise with transients and glide down.
+            const factor = target > p ? 0.45 : 0.12;
+            next.push(p + (target - p) * factor);
+        }
+        root.bands = next;
     }
 
     Process {
@@ -53,13 +82,13 @@ Item {
         ]
         stdout: SplitParser {
             onRead: data => {
-                let parts = data.trim().split(";");
-                let vals = [];
+                const parts = data.trim().split(";");
+                const vals = [];
                 for (let i = 0; i < 12; i++) {
-                    let v = parseInt(parts[i]);
+                    const v = parseInt(parts[i]);
                     vals.push(isNaN(v) ? 0 : v);
                 }
-                root.cavaValues = vals;
+                root.updateBands(vals);
             }
         }
     }

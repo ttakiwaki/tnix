@@ -8,17 +8,21 @@ Item {
 
     required property Media media
 
-    // Width of the right section; the clock slides left of it when media plays
+    // Width of the right side; the clock slides over beside it while media is active.
     property real rightWidth: 0
 
-    // --- CENTER (When Playing): [Gradient Cava] [Marquee Title] [Gradient Cava] ---
+    SystemClock {
+        id: clock
+        precision: SystemClock.Seconds
+    }
+
+    // --- MEDIA: minimal visualizer + marquee title ---
     Row {
         id: mediaSection
         anchors.centerIn: parent
         spacing: 10
 
         readonly property bool isPlaying: root.media.isPlaying
-        readonly property var cavaValues: root.media.cavaValues
         readonly property string fullTrackText: root.media.fullTrackText
         readonly property bool showMedia: root.media.showMedia
 
@@ -26,45 +30,19 @@ Item {
         visible: opacity > 0
 
         Behavior on opacity {
-            NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: Theme.motionBase; easing.type: Easing.OutCubic }
         }
 
-        // Left Cava (Bars 0 to 5, mirrored + Pywal Vertical Gradient)
-        Row {
-            spacing: 2
-            anchors.verticalCenter: parent.verticalCenter
-
-            Repeater {
-                model: 6
-
-                Rectangle {
-                    required property int index
-                    width: 3
-                    height: {
-                        if (!mediaSection.isPlaying) return 2;
-                        let val = mediaSection.cavaValues[5 - index] ?? 0;
-                        return Math.max(2, val);
-                    }
-                    radius: 1.5
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    gradient: Gradient {
-                        GradientStop { position: 0.0; color: Theme.cGrad3 }
-                        GradientStop { position: 0.5; color: Theme.cGrad2 }
-                        GradientStop { position: 1.0; color: Theme.cGrad1 }
-                    }
-
-                    Behavior on height {
-                        NumberAnimation { duration: 50 }
-                    }
-                }
-            }
+        // --- Visualizer: bass-to-treble pulse wing, mirrored on both sides ---
+        Visualizer {
+            bands: root.media.bands
+            reverse: true
         }
 
         // Clickable Marquee Track Title
         Item {
             id: marqueeContainer
-            property real maxWidth: 200
+            property real maxWidth: 180
             property bool overflow: measureText.implicitWidth > maxWidth
 
             width: overflow ? maxWidth : measureText.implicitWidth
@@ -77,7 +55,7 @@ Item {
                 visible: false
                 text: mediaSection.fullTrackText
                 font.family: Theme.fontFamily
-                font.pixelSize: 12
+                font.pixelSize: Theme.fontSizeBase
             }
 
             Text {
@@ -86,9 +64,9 @@ Item {
                 text: marqueeContainer.overflow
                       ? mediaSection.fullTrackText + "   •   " + mediaSection.fullTrackText
                       : mediaSection.fullTrackText
-                color: mediaSection.isPlaying ? Theme.cFg : Theme.alpha(Theme.cFg, 0.5)
+                color: mediaSection.isPlaying ? Theme.cFg : Theme.cTextMuted
                 font.family: Theme.fontFamily
-                font.pixelSize: 12
+                font.pixelSize: Theme.fontSizeBase
                 x: 0
 
                 onTextChanged: {
@@ -113,45 +91,16 @@ Item {
                 visible: false
                 text: "   •   "
                 font.family: Theme.fontFamily
-                font.pixelSize: 12
+                font.pixelSize: Theme.fontSizeBase
             }
-
         }
 
-        // Right Cava (Bars 0 to 5 + Pywal Vertical Gradient)
-        Row {
-            spacing: 2
-            anchors.verticalCenter: parent.verticalCenter
-
-            Repeater {
-                model: 6
-
-                Rectangle {
-                    required property int index
-                    width: 3
-                    height: {
-                        if (!mediaSection.isPlaying) return 2;
-                        let val = mediaSection.cavaValues[index] ?? 0;
-                        return Math.max(2, val);
-                    }
-                    radius: 1.5
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    gradient: Gradient {
-                        GradientStop { position: 0.0; color: Theme.cGrad3 }
-                        GradientStop { position: 0.5; color: Theme.cGrad2 }
-                        GradientStop { position: 1.0; color: Theme.cGrad1 }
-                    }
-
-                    Behavior on height {
-                        NumberAnimation { duration: 50 }
-                    }
-                }
-            }
+        Visualizer {
+            bands: root.media.bands
         }
     }
 
-    // --- MEDIA CLICK TARGET: whole widget (cava + title + cava) toggles play/pause ---
+    // --- MEDIA CLICK TARGET: whole widget toggles play/pause ---
     MouseArea {
         anchors.centerIn: parent
         width: mediaSection.width + 16
@@ -162,49 +111,43 @@ Item {
         onClicked: root.media.togglePlayback()
     }
 
-    // --- DYNAMIC CLOCK: Centered when idle, slides left of rightControls when music plays ---
+    // --- CLOCK: centered when idle, slides beside the power glyph while media is active ---
     Row {
         id: clockSection
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 8
+        spacing: Theme.spaceSm
 
-        // Automatically accounts for the exact width of the Updates + Power buttons
         x: mediaSection.showMedia
-           ? (parent.width - width - root.rightWidth - 22)
+           ? (parent.width - width - root.rightWidth - Theme.spaceLg)
            : (parent.width - width) / 2
 
         Behavior on x {
-            NumberAnimation { duration: 300; easing.type: Easing.OutCubic }
-        }
-
-        SystemClock {
-            id: clock
-            precision: SystemClock.Seconds
+            NumberAnimation { duration: Theme.motionSlow; easing.type: Easing.OutCubic }
         }
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "󰃭  " + Qt.formatDateTime(clock.date, "ddd, MMM dd")
+            text: Qt.formatDateTime(clock.date, "ddd, MMM dd").toLowerCase()
             color: Theme.cAccent
             font.family: Theme.fontFamily
-            font.pixelSize: 12
+            font.pixelSize: Theme.fontSizeBase
             font.bold: true
         }
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "|"
-            color: Theme.alpha(Theme.cFg, 0.25)
+            text: "//"
+            color: Theme.cHairline
             font.family: Theme.fontFamily
-            font.pixelSize: 12
+            font.pixelSize: Theme.fontSizeBase
         }
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "󰥔  " + Qt.formatDateTime(clock.date, "hh:mm:ss AP")
+            text: Qt.formatDateTime(clock.date, "hh:mm:ss AP").toLowerCase()
             color: Theme.cFg
             font.family: Theme.fontFamily
-            font.pixelSize: 12
+            font.pixelSize: Theme.fontSizeBase
             font.bold: true
         }
     }

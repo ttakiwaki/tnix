@@ -5,7 +5,7 @@ import QtQuick
 import ".."
 import "../services"
 
-// --- LEFT: Hyprland Workspaces, swapped for a search input while launching ---
+// --- LEFT: minimal workspace numbers, swapped for a search prompt while launching ---
 Row {
     id: root
 
@@ -17,7 +17,7 @@ Row {
     readonly property var bestMatch: root.launcher.bestMatch
     readonly property string query: root.launcher.query
 
-    spacing: 6
+    spacing: Theme.spaceSm
 
     onSearchOpenChanged: {
         if (root.searchOpen) {
@@ -31,11 +31,11 @@ Row {
 
     // --- Workspaces (hidden while searching) ---
     Row {
-        spacing: 6
+        spacing: Theme.spaceSm
         visible: !root.searchOpen
 
         // Workspaces that contain windows, plus the focused workspace even when
-        // empty (so the active pill is always visible). E.g. windows only on
+        // empty (so the active marker is always visible). E.g. windows only on
         // 1, 2 and 5 shows exactly 1, 2, 5.
         property var visibleWorkspaces: {
             let ids = [];
@@ -53,68 +53,92 @@ Row {
         Repeater {
             model: parent.visibleWorkspaces
 
-            Rectangle {
+            Item {
+                id: wsItem
                 required property int modelData
                 property int wsId: modelData
-                property bool isActive: Hyprland.focusedMonitor?.activeWorkspace?.id === wsId
+                property bool active: Hyprland.focusedMonitor?.activeWorkspace?.id === wsId
+                property bool hovered: wsHover.hovered
 
-                implicitWidth: isActive ? 32 : 24
-                width: implicitWidth
-                height: 22
-                radius: 6
-
-                color: isActive
-                       ? Theme.cAccent
-                       : Theme.alpha(Theme.cAccent, 0.22)
-                border.color: isActive
-                              ? "transparent"
-                              : Theme.alpha(Theme.cAccent, 0.45)
-                border.width: 1
-
-                Behavior on implicitWidth {
-                    NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
-                }
-                Behavior on color {
-                    ColorAnimation { duration: 150 }
-                }
+                width: 16
+                height: 24
 
                 Text {
-                    anchors.centerIn: parent
-                    text: parent.wsId
-                    color: parent.isActive ? Theme.cBg : Theme.cFg
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.verticalCenterOffset: -2
+                    text: wsItem.wsId
+                    color: wsItem.active
+                           ? Theme.cAccent
+                           : (wsItem.hovered ? Theme.cFg : Theme.cTextMuted)
                     font.family: Theme.fontFamily
-                    font.pixelSize: 12
-                    font.bold: parent.isActive
+                    font.pixelSize: Theme.fontSizeLg
+                    font.bold: wsItem.active
+
+                    Behavior on color { ColorAnimation { duration: Theme.motionFast } }
                 }
 
-                MouseArea {
-                    anchors.fill: parent
+                Rectangle {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.bottom: parent.bottom
+                    width: wsItem.active ? 12 : 6
+                    height: 2
+                    radius: Theme.radiusHairline
+                    color: Theme.cAccent
+                    opacity: wsItem.active ? 1.0 : 0.0
+
+                    Behavior on opacity { NumberAnimation { duration: Theme.motionBase } }
+                    Behavior on width { NumberAnimation { duration: Theme.motionBase; easing.type: Easing.OutCubic } }
+                }
+
+                HoverHandler {
+                    id: wsHover
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Hyprland.dispatch("workspace " + parent.wsId)
+                }
+
+                TapHandler {
+                    onTapped: Hyprland.dispatch("workspace " + wsItem.wsId)
                 }
             }
         }
     }
 
-    // --- Search input, in place of the workspaces ---
+    // --- Search prompt, in place of the workspaces ---
     Row {
-        spacing: 10
+        spacing: 5
         visible: root.searchOpen
 
         opacity: root.searchOpen ? 1.0 : 0.0
-        Behavior on opacity { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Theme.motionFast; easing.type: Easing.OutCubic } }
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: "["
+            color: Theme.cAccent
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontSizeLg
+        }
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: ">"
+            color: Theme.cAccent
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontSizeLg
+            font.bold: true
+        }
 
         Item {
-            width: 22
+            width: 18
             height: 22
             anchors.verticalCenter: parent.verticalCenter
 
             IconImage {
                 id: appIcon
                 anchors.centerIn: parent
-                implicitSize: 22
-                width: 22
-                height: 22
+                implicitSize: 18
+                width: 18
+                height: 18
                 mipmap: true
                 visible: root.bestMatch !== null && !!root.bestMatch.icon
                 source: (root.bestMatch && root.bestMatch.icon)
@@ -127,23 +151,38 @@ Row {
                 text: "󰍉"
                 color: Theme.cAccent
                 font.family: Theme.fontFamily
-                font.pixelSize: 15
+                font.pixelSize: Theme.fontSizeLg
             }
         }
 
         Item {
             anchors.verticalCenter: parent.verticalCenter
-            width: 300
+            width: Math.min(420, Math.max(placeholderText.implicitWidth,
+                                              input.contentWidth + ghostText.implicitWidth) + 12)
             height: 22
+            clip: true
 
             Text {
+                id: placeholderText
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 visible: input.text === ""
-                text: "Search apps…"
-                color: Theme.alpha(Theme.cFg, 0.45)
+                text: "search apps…"
+                color: Theme.cTextDim
                 font.family: Theme.fontFamily
-                font.pixelSize: 13
+                font.pixelSize: Theme.fontSizeLg
+            }
+
+            // Ghost completion for prefix matches (e.g. "fir" + dim "efox").
+            Text {
+                id: ghostText
+                x: input.contentWidth
+                anchors.verticalCenter: parent.verticalCenter
+                visible: text.length > 0
+                text: root.launcher.completionSuffix
+                color: Theme.cAccentGhost
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeLg
             }
 
             TextInput {
@@ -153,11 +192,15 @@ Row {
 
                 color: Theme.cFg
                 font.family: Theme.fontFamily
-                font.pixelSize: 13
+                font.pixelSize: Theme.fontSizeLg
                 verticalAlignment: TextInput.AlignVCenter
 
                 selectionColor: Theme.alpha(Theme.cAccent, 0.45)
-                selectedTextColor: Theme.cFg
+                selectedTextColor: Theme.cBg
+                cursorDelegate: Rectangle {
+                    width: 2
+                    color: Theme.cAccent
+                }
 
                 onTextChanged: root.launcher.query = text
                 onAccepted: {
@@ -166,6 +209,14 @@ Row {
                 }
                 Keys.onEscapePressed: root.closeRequested()
             }
+        }
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: "]"
+            color: Theme.cAccent
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontSizeLg
         }
     }
 }

@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
+import QtQuick.Effects
 import "sections"
 import "services"
 
@@ -9,7 +10,6 @@ PanelWindow {
 
     property var modelData
     required property UiState ui
-    required property Updates updates
     required property Media media
     required property Launcher launcher
 
@@ -24,8 +24,8 @@ PanelWindow {
         right: true
     }
 
-    exclusiveZone: 40
-    implicitHeight: 40
+    exclusiveZone: Theme.barHeight
+    implicitHeight: Theme.barHeight
     color: "transparent"
 
     // Grab keyboard focus only while the in-bar search is open
@@ -33,27 +33,30 @@ PanelWindow {
                                  ? WlrKeyboardFocus.Exclusive
                                  : WlrKeyboardFocus.None
 
-    // Translucent Pywal Bar
-    Rectangle {
-        id: barBg
-        anchors {
-            fill: parent
-            topMargin: 6
-            leftMargin: 10
-            rightMargin: 10
-        }
-        color: Theme.alpha(Theme.cBg, 0.75)
-        radius: Theme.barRadius
-        border.color: Theme.alpha(Theme.cAccent, 0.3)
-        border.width: 1
+    // Bare terminal-style ink that floats directly over the wallpaper.
+    Item {
+        id: barContent
+        anchors.fill: parent
+        anchors.leftMargin: Theme.barPaddingX
+        anchors.rightMargin: Theme.barPaddingX
+        anchors.topMargin: Theme.barPaddingY
+        anchors.bottomMargin: Theme.barPaddingY
 
-        Behavior on color { ColorAnimation { duration: 250 } }
-        Behavior on border.color { ColorAnimation { duration: 250 } }
+        // Soft pywal-tinted halo keeps the text readable on any wallpaper.
+        layer.enabled: true
+        layer.effect: MultiEffect {
+            shadowEnabled: true
+            shadowColor: Theme.cInkShadow
+            shadowBlur: Theme.inkShadowBlur
+            shadowHorizontalOffset: 0
+            shadowVerticalOffset: Theme.inkShadowOffsetY
+        }
 
         LeftSection {
+            id: leftSection
+
             anchors {
                 left: parent.left
-                leftMargin: 10
                 verticalCenter: parent.verticalCenter
             }
 
@@ -63,6 +66,7 @@ PanelWindow {
             onCloseRequested: bar.ui.closeLauncher()
         }
 
+        // Spans the full bar so its contents anchor to the true screen center.
         CenterSection {
             anchors.fill: parent
             rightWidth: rightSection.width
@@ -74,11 +78,8 @@ PanelWindow {
 
             anchors {
                 right: parent.right
-                rightMargin: 10
                 verticalCenter: parent.verticalCenter
             }
-
-            updates: bar.updates
         }
     }
 }

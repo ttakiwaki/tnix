@@ -13,10 +13,35 @@ QtObject {
     // Paths resolved outside the dotfiles directory so nothing is hardcoded to /home/taki.
     readonly property string walPath: cacheHome + "/wal/colors"
     readonly property string powerScript: Quickshell.shellPath("power")
-    readonly property string updateCheckScript: Quickshell.shellPath("scripts/check-updates.sh")
 
     readonly property string fontFamily: "JetBrains Mono"
-    readonly property int barRadius: 10
+
+    // --- Typography, motion, spacing and shape scale ---
+    readonly property int fontSizeSm: 11
+    readonly property int fontSizeBase: 12
+    readonly property int fontSizeLg: 13
+    readonly property int fontSizeXl: 14
+
+    readonly property int motionCava: 50
+    readonly property int motionFast: 140
+    readonly property int motionBase: 200
+    readonly property int motionSlow: 300
+
+    readonly property int spaceXs: 4
+    readonly property int spaceSm: 8
+    readonly property int spaceMd: 12
+    readonly property int spaceLg: 16
+
+    readonly property int radiusHairline: 1
+    readonly property real radiusCava: 1.5
+    // Reserved for larger floating UI surfaces, not the bar itself.
+    readonly property int radiusPanel: 16
+
+    readonly property int barHeight: 40
+    readonly property int barPaddingX: 16
+    readonly property int barPaddingY: 5
+    readonly property real inkShadowBlur: 0.75
+    readonly property int inkShadowOffsetY: 1
 
     // --- Palette (live-reloaded pywal colors) ---
     property var walColors: []
@@ -51,6 +76,18 @@ QtObject {
     readonly property color cGrad2: walColors.length > 4 ? walColors[4] : "#cba6f7"
     readonly property color cGrad3: walColors.length > 6 ? walColors[6] : "#f5c2e7"
 
+    // Derived floating-ink tokens.
+    readonly property color cTextMuted: Qt.rgba(cFg.r, cFg.g, cFg.b, 0.62)
+    readonly property color cTextDim: Qt.rgba(cFg.r, cFg.g, cFg.b, 0.38)
+    readonly property color cAccentDim: Qt.rgba(cAccent.r, cAccent.g, cAccent.b, 0.42)
+    readonly property color cAccentGhost: Qt.rgba(cAccent.r, cAccent.g, cAccent.b, 0.35)
+    readonly property color cHairline: Qt.rgba(cFg.r, cFg.g, cFg.b, 0.22)
+    readonly property color cInkShadow: Qt.rgba(cBg.r, cBg.g, cBg.b, 0.92)
+
+    // Reserved surface tokens for future floating UI panels.
+    readonly property color cSurface: Qt.rgba(cBg.r, cBg.g, cBg.b, 0.78)
+    readonly property color cSurfaceBorder: Qt.rgba(cAccent.r, cAccent.g, cAccent.b, 0.28)
+
     function alpha(c, a) {
         return Qt.rgba(c.r, c.g, c.b, a);
     }
@@ -63,4 +100,5 @@ QtObject {
             a.a + (b.a - a.a) * t
         );
     }
+
 }

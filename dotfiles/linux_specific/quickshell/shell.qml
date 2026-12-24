@@ -7,7 +7,6 @@ ShellRoot {
     id: root
 
     UiState { id: uiState }
-    Updates { id: updatesService }
     Media { id: mediaService }
     Launcher { id: launcherService }
     Clipboard { id: clipboardService }
@@ -16,7 +15,6 @@ ShellRoot {
         model: Quickshell.screens
         Bar {
             ui: uiState
-            updates: updatesService
             media: mediaService
             launcher: launcherService
         }
