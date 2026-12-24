@@ -7,4 +7,4 @@ allow_gifs = true
 enabled = ["rex", "jankyborders"]
 
 [integrations.linux]
-enabled = ["hyprland-lua", "cava"]
+enabled = ["hyprland-lua", "hyprland", "cava"]
