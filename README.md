@@ -47,7 +47,7 @@ Built around a translucent, frosted-glass aesthetic. Instead of static themes, t
 
 ## Arch Linux
 
-Description: minimalist.
+A more minimal, and clean aesthetic.
 
 ![Arch preview](previews/oshiage_preview.png)
 
