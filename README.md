@@ -59,4 +59,4 @@ A more minimal, and clean aesthetic.
 
 - [Quickshell](https://github.com/quickshell-mirror/quickshell)
 
-> Compared to previous verions of this rice, quickshell has started to become more than just a bar, and has expanded to provide more functionality. As of writing, the bar provide's a clipboard, and a power options menu which replaces the legacy (but still very reliable) power script that powered my first Waybar in the very beginning! I hope to add even more functionality to this bar, as I believe that it has a lot more potential.
+> Compared to previous versions of this rice, quickshell has started to become more than just a bar, and has expanded to provide more functionality. As of writing, the bar provides a clipboard, and a power options menu which replaces the legacy (but still very reliable) power script that powered my first Waybar in the very beginning! I hope to add even more functionality to this bar, as I believe that it has a lot more potential.
