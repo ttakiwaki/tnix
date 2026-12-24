@@ -1,16 +1,12 @@
 import Quickshell
-import Quickshell.Io
-import Quickshell.Services.Mpris
 import QtQuick
+import ".."
+import "../services"
 
 Item {
     id: root
 
-    property color cFg
-    property color cAccent
-    property color cGrad1
-    property color cGrad2
-    property color cGrad3
+    required property Media media
 
     // Width of the right section; the clock slides left of it when media plays
     property real rightWidth: 0
@@ -21,44 +17,16 @@ Item {
         anchors.centerIn: parent
         spacing: 10
 
-        property MprisPlayer activePlayer: Mpris.players.values.length > 0 ? Mpris.players.values[0] : null
-        property bool isPlaying: activePlayer !== null && activePlayer.playbackState === MprisPlaybackState.Playing
-        property var cavaValues: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-        property string fullTrackText: {
-            if (!activePlayer) return "";
-            let artist = activePlayer.trackArtist ? activePlayer.trackArtist + " — " : "";
-            return artist + activePlayer.trackTitle;
-        }
-
-        // Stay visible while a track is loaded, even when paused,
-        // so playback can be resumed from the bar.
-        property bool showMedia: activePlayer !== null && activePlayer.trackTitle !== ""
+        readonly property bool isPlaying: root.media.isPlaying
+        readonly property var cavaValues: root.media.cavaValues
+        readonly property string fullTrackText: root.media.fullTrackText
+        readonly property bool showMedia: root.media.showMedia
 
         opacity: showMedia ? 1.0 : 0.0
         visible: opacity > 0
 
         Behavior on opacity {
             NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
-        }
-
-        Process {
-            id: cavaProc
-            running: mediaSection.isPlaying
-            command: [
-                "sh", "-c",
-                "printf '[general]\\nbars = 12\\nframerate = 60\\n[output]\\nmethod = raw\\nraw_target = /dev/stdout\\ndata_format = ascii\\nascii_max_range = 16\\n' | cava -p /dev/stdin"
-            ]
-            stdout: SplitParser {
-                onRead: data => {
-                    let parts = data.trim().split(";");
-                    let vals = [];
-                    for (let i = 0; i < 12; i++) {
-                        let v = parseInt(parts[i]);
-                        vals.push(isNaN(v) ? 0 : v);
-                    }
-                    mediaSection.cavaValues = vals;
-                }
-            }
         }
 
         // Left Cava (Bars 0 to 5, mirrored + Pywal Vertical Gradient)
@@ -81,9 +49,9 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
 
                     gradient: Gradient {
-                        GradientStop { position: 0.0; color: root.cGrad3 }
-                        GradientStop { position: 0.5; color: root.cGrad2 }
-                        GradientStop { position: 1.0; color: root.cGrad1 }
+                        GradientStop { position: 0.0; color: Theme.cGrad3 }
+                        GradientStop { position: 0.5; color: Theme.cGrad2 }
+                        GradientStop { position: 1.0; color: Theme.cGrad1 }
                     }
 
                     Behavior on height {
@@ -108,7 +76,7 @@ Item {
                 id: measureText
                 visible: false
                 text: mediaSection.fullTrackText
-                font.family: "JetBrains Mono"
+                font.family: Theme.fontFamily
                 font.pixelSize: 12
             }
 
@@ -118,8 +86,8 @@ Item {
                 text: marqueeContainer.overflow
                       ? mediaSection.fullTrackText + "   •   " + mediaSection.fullTrackText
                       : mediaSection.fullTrackText
-                color: mediaSection.isPlaying ? root.cFg : Qt.rgba(root.cFg.r, root.cFg.g, root.cFg.b, 0.5)
-                font.family: "JetBrains Mono"
+                color: mediaSection.isPlaying ? Theme.cFg : Theme.alpha(Theme.cFg, 0.5)
+                font.family: Theme.fontFamily
                 font.pixelSize: 12
                 x: 0
 
@@ -144,7 +112,7 @@ Item {
                 id: measureSpacer
                 visible: false
                 text: "   •   "
-                font.family: "JetBrains Mono"
+                font.family: Theme.fontFamily
                 font.pixelSize: 12
             }
 
@@ -170,9 +138,9 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
 
                     gradient: Gradient {
-                        GradientStop { position: 0.0; color: root.cGrad3 }
-                        GradientStop { position: 0.5; color: root.cGrad2 }
-                        GradientStop { position: 1.0; color: root.cGrad1 }
+                        GradientStop { position: 0.0; color: Theme.cGrad3 }
+                        GradientStop { position: 0.5; color: Theme.cGrad2 }
+                        GradientStop { position: 1.0; color: Theme.cGrad1 }
                     }
 
                     Behavior on height {
@@ -191,11 +159,7 @@ Item {
         enabled: mediaSection.showMedia
         visible: mediaSection.showMedia
         cursorShape: Qt.PointingHandCursor
-        onClicked: {
-            if (mediaSection.activePlayer && mediaSection.activePlayer.canTogglePlaying) {
-                mediaSection.activePlayer.togglePlaying();
-            }
-        }
+        onClicked: root.media.togglePlayback()
     }
 
     // --- DYNAMIC CLOCK: Centered when idle, slides left of rightControls when music plays ---
@@ -221,8 +185,8 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: "󰃭  " + Qt.formatDateTime(clock.date, "ddd, MMM dd")
-            color: root.cAccent
-            font.family: "JetBrains Mono"
+            color: Theme.cAccent
+            font.family: Theme.fontFamily
             font.pixelSize: 12
             font.bold: true
         }
@@ -230,16 +194,16 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: "|"
-            color: Qt.rgba(root.cFg.r, root.cFg.g, root.cFg.b, 0.25)
-            font.family: "JetBrains Mono"
+            color: Theme.alpha(Theme.cFg, 0.25)
+            font.family: Theme.fontFamily
             font.pixelSize: 12
         }
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: "󰥔  " + Qt.formatDateTime(clock.date, "hh:mm:ss AP")
-            color: root.cFg
-            font.family: "JetBrains Mono"
+            color: Theme.cFg
+            font.family: Theme.fontFamily
             font.pixelSize: 12
             font.bold: true
         }

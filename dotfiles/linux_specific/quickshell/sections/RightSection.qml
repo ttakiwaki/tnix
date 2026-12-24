@@ -1,22 +1,17 @@
 import Quickshell
 import QtQuick
+import ".."
+import "../services"
 
-// --- RIGHT: Package Updates Pill + Power Button ---
+// --- RIGHT: Package Updates + Power Button ---
 Row {
     id: root
 
-    property color cBg
-    property color cFg
-    property color cAccent
-    property int updateCount: 0
-    property bool checkingUpdates: false
-
-    signal refreshRequested
-    signal upgradeRequested
+    required property Updates updates
 
     spacing: 6
 
-    // Package Upgrade Counter Pill
+    // Package Upgrade Counter
     Rectangle {
         id: updateBtn
         implicitWidth: updateRow.implicitWidth + 14
@@ -24,15 +19,15 @@ Row {
         height: 22
         radius: 6
         color: updateMouse.containsMouse
-               ? root.cAccent
-               : (root.updateCount > 0
-                  ? Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.22)
-                  : Qt.rgba(root.cFg.r, root.cFg.g, root.cFg.b, 0.08))
+               ? Theme.cAccent
+               : (root.updates.updateCount > 0
+                  ? Theme.alpha(Theme.cAccent, 0.22)
+                  : Theme.alpha(Theme.cFg, 0.08))
         border.color: updateMouse.containsMouse
-                      ? root.cAccent
-                      : (root.updateCount > 0
-                         ? Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.45)
-                         : Qt.rgba(root.cFg.r, root.cFg.g, root.cFg.b, 0.15))
+                      ? Theme.cAccent
+                      : (root.updates.updateCount > 0
+                         ? Theme.alpha(Theme.cAccent, 0.45)
+                         : Theme.alpha(Theme.cFg, 0.15))
         border.width: 1
 
         Behavior on color { ColorAnimation { duration: 150 } }
@@ -46,19 +41,19 @@ Row {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: root.checkingUpdates ? "󰑐" : "󰏔"
-                color: updateMouse.containsMouse ? root.cBg : (root.updateCount > 0 ? root.cAccent : root.cFg)
-                font.family: "JetBrains Mono"
+                text: root.updates.checkingUpdates ? "󰑐" : "󰏔"
+                color: updateMouse.containsMouse ? Theme.cBg : (root.updates.updateCount > 0 ? Theme.cAccent : Theme.cFg)
+                font.family: Theme.fontFamily
                 font.pixelSize: 12
             }
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: root.updateCount
-                color: updateMouse.containsMouse ? root.cBg : root.cFg
-                font.family: "JetBrains Mono"
+                text: root.updates.updateCount
+                color: updateMouse.containsMouse ? Theme.cBg : Theme.cFg
+                font.family: Theme.fontFamily
                 font.pixelSize: 11
-                font.bold: root.updateCount > 0
+                font.bold: root.updates.updateCount > 0
             }
         }
 
@@ -71,10 +66,10 @@ Row {
             onClicked: mouse => {
                 if (mouse.button === Qt.RightButton) {
                     // Right-click manually refreshes the count
-                    root.refreshRequested();
+                    root.updates.refresh();
                 } else {
                     // Left-click launches the interactive updater
-                    root.upgradeRequested();
+                    root.updates.upgrade();
                 }
             }
         }
@@ -87,11 +82,11 @@ Row {
         height: 22
         radius: 6
         color: powerMouse.containsMouse
-               ? root.cAccent
-               : Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.15)
+               ? Theme.cAccent
+               : Theme.alpha(Theme.cAccent, 0.15)
         border.color: powerMouse.containsMouse
-                      ? root.cAccent
-                      : Qt.rgba(root.cAccent.r, root.cAccent.g, root.cAccent.b, 0.35)
+                      ? Theme.cAccent
+                      : Theme.alpha(Theme.cAccent, 0.35)
         border.width: 1
 
         Behavior on color { ColorAnimation { duration: 150 } }
@@ -100,8 +95,8 @@ Row {
         Text {
             anchors.centerIn: parent
             text: "󰐥"
-            color: powerMouse.containsMouse ? root.cBg : root.cFg
-            font.family: "JetBrains Mono"
+            color: powerMouse.containsMouse ? Theme.cBg : Theme.cFg
+            font.family: Theme.fontFamily
             font.pixelSize: 13
         }
 
@@ -115,7 +110,7 @@ Row {
                     "kitty",
                     "--class", "powermenu",
                     "--title", "Power Menu",
-                    "-e", "/home/taki/.config/quickshell/power"
+                    "-e", Theme.powerScript
                 ])
             }
         }
