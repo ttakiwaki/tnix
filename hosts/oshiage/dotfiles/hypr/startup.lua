@@ -18,6 +18,7 @@ hl.monitor({
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 
 hl.on("hyprland.start", function()
+   hl.exec_cmd("pidof hyprlock || hyprlock --grace 0 --no-fade-in")
    hl.exec_cmd("quickshell")
    hl.exec_cmd("cava")
    hl.exec_cmd("ollama serve")

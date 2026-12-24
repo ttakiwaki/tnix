@@ -37,6 +37,7 @@ in
   home.file = {
     # Individual Files
     ".zshrc".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/.zshrc";
+    ".zprofile".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/.zprofile";
 
     # Agent Skills
     ".agents".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/.agents";
