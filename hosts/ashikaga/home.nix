@@ -2,7 +2,7 @@
 
 let
   dotfilesDir = "${config.home.homeDirectory}/tnix/dotfiles";
-  currentDir = "${config.home.homeDirectory}/tnix/hosts/oshiage";
+  currentDir = "${config.home.homeDirectory}/tnix/hosts/ashikaga";
 in
 {
   imports = [
@@ -23,12 +23,13 @@ in
     # Configuration Directories
     "kitty".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/kitty";
     "btop".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/btop";
-    "sway".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/linux_specific/sway";
+    "sway".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/sway";
     "fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/fastfetch";
     "quickshell".source =
       config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/quickshell";
     "yazi".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/yazi";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/nvim";
+    "foot".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/foot";
     "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/cava";
     "zsh".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/zsh";
     "kwall".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/kwall";
