@@ -23,6 +23,7 @@ in
     # Configuration Directories
     "kitty".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/kitty";
     "btop".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/btop";
+    "sway".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/linux_specific/sway";
     "fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/fastfetch";
     "quickshell".source =
       config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/quickshell";
