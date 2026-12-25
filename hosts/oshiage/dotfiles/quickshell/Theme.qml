@@ -12,7 +12,6 @@ QtObject {
 
     // Paths resolved outside the dotfiles directory so nothing is hardcoded to /home/taki.
     readonly property string walPath: cacheHome + "/wal/colors"
-    readonly property string powerScript: Quickshell.shellPath("power")
 
     readonly property string fontFamily: "JetBrains Mono"
 

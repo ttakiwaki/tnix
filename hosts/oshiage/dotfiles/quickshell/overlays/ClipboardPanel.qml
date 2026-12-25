@@ -155,7 +155,7 @@ FocusScope {
                     left: parent.left
                     right: parent.right
                 }
-                height: 52
+                height: 36
                 visible: mediaTile.modelData.kind === "color"
                 color: mediaTile.modelData.kind === "color" ? mediaTile.modelData.colorValue : "transparent"
                 opacity: mediaTile.isCurrent ? 1.0 : 0.72
@@ -270,7 +270,7 @@ FocusScope {
                     font.pixelSize: Theme.fontSizeBase
                     lineHeight: 1.35
                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                    maximumLineCount: 5
+                    maximumLineCount: 3
                     elide: Text.ElideRight
 
                     Behavior on color { ColorAnimation { duration: Theme.motionFast } }
@@ -311,7 +311,7 @@ FocusScope {
                         font.pixelSize: Theme.fontSizeSm
                         lineHeight: 1.3
                         wrapMode: Text.WrapAnywhere
-                        maximumLineCount: 3
+                        maximumLineCount: 2
                         elide: Text.ElideRight
 
                         Behavior on color { ColorAnimation { duration: Theme.motionFast } }
@@ -324,7 +324,7 @@ FocusScope {
                         left: parent.left
                         leftMargin: 12
                         bottom: parent.bottom
-                        bottomMargin: root.tileBottomGap + 12
+                        bottomMargin: root.tileBottomGap + 8
                     }
                     visible: tile.modelData.kind === "color"
                     text: tile.modelData.preview.trim()

@@ -31,6 +31,7 @@
     fira-code
     geist-font
     jetbrains-mono
+    iosevka
     nerd-fonts.symbols-only
   ];
 }

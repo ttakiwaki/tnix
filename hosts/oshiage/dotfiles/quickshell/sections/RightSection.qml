@@ -1,10 +1,12 @@
-import Quickshell
 import QtQuick
 import ".."
 
 // --- RIGHT: bare power glyph ---
 Item {
     id: root
+
+    property bool active: false
+    signal toggleRequested
 
     width: 28
     height: 24
@@ -13,7 +15,7 @@ Item {
         anchors.centerIn: parent
         anchors.verticalCenterOffset: -2
         text: "󰐥"
-        color: powerHover.hovered ? Theme.cFg : Theme.cAccent
+        color: powerHover.hovered || root.active ? Theme.cFg : Theme.cAccent
         font.family: Theme.fontFamily
         font.pixelSize: Theme.fontSizeXl
 
@@ -35,13 +37,6 @@ Item {
     }
 
     TapHandler {
-        onTapped: {
-            Quickshell.execDetached([
-                "kitty",
-                "--class", "powermenu",
-                "--title", "Power Menu",
-                "-e", Theme.powerScript
-            ])
-        }
+        onTapped: root.toggleRequested()
     }
 }
