@@ -1,5 +1,5 @@
 {
-  description = "MacOS dotfile & package configuration using Nix";
+  description = "tnix, Taki's Universal Nix Configuration.";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
