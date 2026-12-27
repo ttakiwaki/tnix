@@ -1,0 +1,10 @@
+[terminal]
+vt = 1
+
+[default_session]
+command = "agreety --cmd '/usr/bin/zsh -lc sway'"
+user = "greeter"
+
+[initial_session]
+command = "/usr/bin/zsh -lc 'exec /usr/bin/python3 ~/.config/sway/boot.py'"
+user = "taki"

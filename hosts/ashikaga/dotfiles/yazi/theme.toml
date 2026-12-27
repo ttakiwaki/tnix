@@ -1,0 +1,65 @@
+# ANSI color names (blue, lightblue, darkgray, ...) resolve against the
+# active terminal palette, so this follows kitty/pywal and Rex with one config.
+# Avoid hex colors and yazi flavors here, or the palette stops tracking.
+
+[filetype]
+rules = [
+  # All directories -> ANSI bright blue (color12).
+  { url = "*/", fg = "lightblue" },
+]
+
+[icon]
+# Keep the built-in glyphs for known folders, but recolour them from the
+# terminal palette. prepend_dirs overrides the defaults; append_dirs would not.
+prepend_dirs = [
+  { name = ".config",     text = "\ue5fc", fg = "lightblue" },
+  { name = ".git",        text = "\ue5fb", fg = "lightblue" },
+  { name = ".github",     text = "\ue5fd", fg = "lightblue" },
+  { name = ".npm",        text = "\ue5fa", fg = "lightblue" },
+  { name = "Desktop",     text = "\uf108", fg = "lightblue" },
+  { name = "Development", text = "\ue70c", fg = "lightblue" },
+  { name = "Documents",   text = "\uf401", fg = "lightblue" },
+  { name = "Downloads",   text = "\uf498", fg = "lightblue" },
+  { name = "Library",     text = "\ueb9c", fg = "lightblue" },
+  { name = "Movies",      text = "\uf447", fg = "lightblue" },
+  { name = "Music",       text = "\uf025", fg = "lightblue" },
+  { name = "Pictures",    text = "\ue244", fg = "lightblue" },
+  { name = "Public",      text = "\uf42b", fg = "lightblue" },
+  { name = "Videos",      text = "\uf447", fg = "lightblue" },
+]
+
+# Go: use the "GO" wordmark (seti-go2) instead of the default gopher.
+prepend_files = [
+  { name = "go.mod",  text = "\ue65e", fg = "cyan" },
+  { name = "go.sum",  text = "\ue65e", fg = "cyan" },
+  { name = "go.work", text = "\ue65e", fg = "cyan" },
+]
+prepend_exts = [
+  { name = "go", text = "\ue65e", fg = "cyan" },
+]
+
+# Generic folders and symlinked directories.
+prepend_conds = [
+  { if = "dir & link",    text = "\uf481", fg = "lightblue" },
+  { if = "dir & hovered", text = "\ue5fe", fg = "lightblue" },
+  { if = "dir",           text = "\ue5ff", fg = "lightblue" },
+]
+
+[indicator]
+# Use full blocks as square padding around the hovered item. Plain spaces
+# don't get the reversed background in foot, which leaves the icon flush.
+padding = { open = "█", close = "" }
+
+[mgr]
+# These are theme settings in 26.9.1, not yazi.toml settings.
+border_symbol = "│"
+border_style  = { fg = "darkgray" }
+
+# Square status bar and tab separators instead of Powerline round caps.
+[tabs]
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[status]
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }

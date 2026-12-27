@@ -32,7 +32,7 @@ in
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/nvim";
     "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/cava";
     "zsh".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/zsh";
-    "kwall".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/kwall";
+    "kwall".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/kwall";
   };
   home.file = {
     # Individual Files

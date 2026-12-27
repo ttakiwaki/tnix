@@ -5,26 +5,25 @@ set $term foot
 set $menu qs ipc call launcher toggle
 
 ### Autostart
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
-exec awww-daemon
-exec quickshell
-exec wl-paste --watch cliphist store
+exec sh "${XDG_CONFIG_HOME:-$HOME/.config}/sway/session-start.sh"
+exec_always autotiling
 
 ### Look
-gaps inner 3
-gaps outer 3
+include ~/.cache/wal/colors-sway
+#gaps inner 5
+#gaps outer 5
 default_border pixel 2
 default_floating_border pixel 2
-client.focused          #e07b39 #2a1a12 #f5e6da #e07b39 #e07b39
-client.focused_inactive #595959 #1a1a1a #888888 #595959 #595959
-client.unfocused        #333333 #141414 #666666 #333333 #333333
-client.urgent           #c0392b #2a1a12 #f5e6da #c0392b #c0392b
+client.focused          $color4 $color4 $color4 $color4 $color4
+client.focused_inactive $color0 $color0 $color0 $color0 $color0
+client.unfocused        $color0 $color0 $color0 $color0 $color0
+client.urgent           $color1 $color1 $color1 $color1 $color1
 
 ### Input
 input type:touchpad {
     tap enabled
     natural_scroll enabled
-    dwt enabled
+    dwt disabled
 }
 input type:keyboard {
     repeat_delay 300
@@ -35,8 +34,9 @@ seat seat0 xcursor_theme macOS 24
 ### Binds (same as hypr)
 bindsym $mod+w kill
 bindsym $mod+q exec $term
-bindsym $mod+e exec kitty -e yazi
+bindsym $mod+e exec $term -e yazi
 bindsym $mod+v exec qs ipc call clipboard toggle
+bindsym $mod+l exec qs ipc call power open
 bindsym $mod+Shift+v exec pavucontrol
 bindsym $mod+f fullscreen toggle
 bindsym $mod+x floating toggle

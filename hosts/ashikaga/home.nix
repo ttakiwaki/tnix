@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 let
   dotfilesDir = "${config.home.homeDirectory}/tnix/dotfiles";
@@ -18,21 +18,21 @@ in
   news.display = "silent";
 
   fonts.fontconfig.enable = true;
+  home.packages = [ pkgs.noto-fonts-cjk-sans ];
 
   xdg.configFile = {
     # Configuration Directories
-    "kitty".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/kitty";
     "btop".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/btop";
     "sway".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/sway";
     "fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/fastfetch";
     "quickshell".source =
       config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/quickshell";
-    "yazi".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/yazi";
+    "yazi".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/yazi";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/nvim";
     "foot".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/foot";
     "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/cava";
     "zsh".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/zsh";
-    "kwall".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/kwall";
+    "kwall".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/kwall";
   };
   home.file = {
     # Individual Files
