@@ -21,6 +21,13 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc call power toggle"))
 
+-- Dictation (dictate daemon): Super+D hold-to-talk, F10 tap-to-toggle
+-- Absolute path because Hyprland's exec PATH does not include ~/.local/bin
+local dictate = "/home/taki/.local/bin/dictate"
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(dictate .. " start"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(dictate .. " stop"), { release = true })
+hl.bind("F10", hl.dsp.exec_cmd(dictate .. " toggle"))
+
 -- Screenshots
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd('grim -g "$(slurp)" ~/Downloads/screenshot-$(date +%F_%T).png'))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
