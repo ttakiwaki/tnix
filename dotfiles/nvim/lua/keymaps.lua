@@ -116,7 +116,7 @@ vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to Definition" })
 local function show_hover()
     vim.lsp.buf.hover({ silent = true, border = "rounded", focusable = false })
 end
-vim.keymap.set("n", "K", show_hover, { desc = "Hover Docs" })
+vim.keymap.set({ "n", "x" }, "K", show_hover, { desc = "Hover Docs" })
 vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code Action" })
 
 -- LSP hover floats are markdown with conceallevel=2, but concealcursor="" keeps
