@@ -24,7 +24,6 @@ in
     # Configuration Directories
     "btop".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/btop";
     "sway".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/sway";
-    "fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/fastfetch";
     "quickshell".source =
       config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/quickshell";
     "yazi".source = config.lib.file.mkOutOfStoreSymlink "${currentDir}/dotfiles/yazi";
