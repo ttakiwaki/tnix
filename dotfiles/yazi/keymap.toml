@@ -1,4 +1,5 @@
 [mgr]
 prepend_keymap = [
   { on = "u", run = "plugin undo", desc = "Undo last delete, cut/paste move, or rename" },
+  { on = "<C-r>", run = "plugin undo redo", desc = "Redo last undone delete, cut/paste move, or rename" },
 ]
