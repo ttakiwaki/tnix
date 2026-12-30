@@ -1,6 +1,8 @@
 { pkgs, inputs, ... }:
 
 {
+  imports = [ ./herdr.nix ];
+
   home.packages = with pkgs; [
     # Applications
     fastfetch

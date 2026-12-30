@@ -1,5 +1,5 @@
 # kwall — env vars override this file; [*.darwin]/[*.linux] override base lists.
 
 [integrations.darwin]
-enabled = ["rex", "jankyborders"]
+enabled = ["rex", "jankyborders", "herdr", "opencode"]
 

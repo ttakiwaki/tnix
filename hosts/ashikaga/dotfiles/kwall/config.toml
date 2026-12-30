@@ -1,4 +1,4 @@
 # kwall — env vars override this file; [*.darwin]/[*.linux] override base lists.
 
 [integrations.linux]
-enabled = ["foot-dark", "sway", "cava"]
+enabled = ["foot-dark", "sway", "cava", "herdr", "opencode"]
