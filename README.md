@@ -17,17 +17,6 @@ Declarative dotfiles and package configurations managed by **Nix** and **Home Ma
 
 ---
 
-## Herdr and OpenCode
-
-All three hosts share `dotfiles/herdr-app/layouts/glass.json` and Fira Code
-with ligatures. Home Manager keeps existing zoom and other personal settings,
-selects the `kwall` theme in OpenCode, and links the Linux shortcuts on Linux.
-macOS keeps Herdr's native shortcuts. Install Herdr separately, apply a wallpaper
-with `kwall set <image>`, then select the layout once with
-`herdr-app do layout.switch --name glass` while Herdr is open.
-
-Generated themes, terminals, window state and shipped mods stay outside Git.
-
 ## macOS
 
 Built around a translucent, frosted-glass aesthetic. Instead of static themes, the entire environment adapts dynamically to the current wallpaper.
