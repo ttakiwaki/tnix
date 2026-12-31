@@ -26,7 +26,7 @@ if [[ "$OSTYPE" == "linux"* ]]; then
 fi
 
 # Zsh Configurations
-PROMPT="%F{5}%n%f@%F{2}%M%f %F{6}%~%f> "
+PROMPT="%F{5}%n%f@%F{2}%M%f %F{6}%~%f %# "
 source ~/.nix-profile/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source ~/.nix-profile/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
